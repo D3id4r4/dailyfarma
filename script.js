@@ -2085,6 +2085,8 @@ function showApp() {
     "hidden"
   );
 
+  loadLearningProgress();
+
 }
 
 
@@ -3756,7 +3758,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const secondConfirmation = confirm(
         "LET OP!\n\n" +
-        "Dit verwijdert al je opgeslagen quizvoortgang en je streak.\n\n" +
+        "Dit verwijdert al je opgeslagen quizvoortgang, je leervoortgang en je streak.\n\n" +
         "Weet je zeker dat je opnieuw wilt beginnen?"
       );
 
@@ -3789,6 +3791,19 @@ document.addEventListener("DOMContentLoaded", () => {
         if (progressError) {
           throw progressError;
         }
+
+        const {
+          error: learningError
+        } = await supabaseClient
+          .from("learning_progress")
+          .delete()
+          .eq("user_id", currentUser.id);
+
+        if (learningError) {
+          throw learningError;
+        }
+
+        await loadLearningProgress();
 
         alert(
           "Je profiel is succesvol gereset!"
@@ -3853,478 +3868,825 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================
-   LEREN - MIGRAINE
+   LEREN
+
+   De leerstof staat in learning-data.js
+   (LEARNING_TOPICS). Deze code bouwt daarmee:
+   - de onderwerp-kaarten
+   - de samenvatting met behandelplan
+   - de quiz met score en foutenoverzicht
+   De beste score per onderwerp wordt bewaard
+   in de Supabase-tabel learning_progress.
 ========================================= */
 
-const migraineLearningQuestions = [
+const learningPage =
+  document.getElementById("learning-page");
 
-  {
-    question:
-      "Welk klachtenpatroon past het beste bij migraine?",
+const learningTopicsElement =
+  document.getElementById("learning-topics");
 
-    options: [
-      "Eenzijdige, vaak pulserende hoofdpijn die kan verergeren bij lichamelijke activiteit.",
-      "Aanhoudende koorts met beidezijdige spierpijn.",
-      "Plotselinge pijn in de onderbuik met misselijkheid.",
-      "Jeukende huiduitslag zonder hoofdpijn."
-    ],
+const learningSummaryElement =
+  document.getElementById("learning-summary");
 
-    correct: 0,
+const learningQuizElement =
+  document.getElementById("learning-quiz");
 
-    explanation:
-      "Migraine gaat vaak gepaard met eenzijdige, pulserende hoofdpijn die kan toenemen bij lichamelijke activiteit."
-  },
+/*
+  Voortgang per onderwerp:
+  { migraine: { best_score, total_questions, attempts } }
+*/
+let learningProgress = {};
 
-  {
-    question:
-      "Welke klachten kunnen naast de hoofdpijn bij migraine voorkomen?",
+/*
+  De quiz die nu bezig is.
+*/
+let learningQuiz = null;
 
-    options: [
-      "Alleen koorts.",
-      "Misselijkheid en overgevoeligheid voor licht en geluid.",
-      "Alleen hoesten.",
-      "Alleen gewrichtspijn."
-    ],
 
-    correct: 1,
+function escapeHtml(text) {
 
-    explanation:
-      "Misselijkheid en overgevoeligheid voor licht en geluid zijn kenmerkende begeleidende klachten bij migraine."
-  },
+  return String(text).replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]
+  );
 
-  {
-    question:
-      "Wat is een aura bij migraine?",
+}
 
-    options: [
-      "Een blijvende verhoging van de lichaamstemperatuur.",
-      "Een allergische reactie op een triptaan.",
-      "Tijdelijke neurologische verschijnselen die voorafgaand aan of tijdens een migraineaanval kunnen optreden.",
-      "Een vorm van medicatieovergebruikshoofdpijn."
-    ],
 
-    correct: 2,
+function shuffleArray(items) {
 
-    explanation:
-      "Een aura bestaat uit tijdelijke neurologische verschijnselen, bijvoorbeeld visuele klachten."
-  },
+  const shuffled = [...items];
 
-  {
-    question:
-      "Welke geneesmiddelgroepen kunnen volgens de NHG-benadering worden gebruikt bij een migraineaanval?",
+  for (let i = shuffled.length - 1; i > 0; i--) {
 
-    options: [
-      "Alleen antibiotica.",
-      "Alleen benzodiazepinen.",
-      "Pijnstillers, NSAID's of een triptaan, afhankelijk van de situatie.",
-      "Alleen antipsychotica."
-    ],
+    const j = Math.floor(Math.random() * (i + 1));
 
-    correct: 2,
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
 
-    explanation:
-      "Bij een migraineaanval kunnen onder andere pijnstillers, NSAID's of een triptaan worden gebruikt, afhankelijk van de individuele situatie."
-  },
-
-  {
-    question:
-      "Waarom is frequent gebruik van medicatie bij hoofdpijn een aandachtspunt?",
-
-    options: [
-      "Omdat het altijd leidt tot nierfalen.",
-      "Omdat frequent gebruik kan bijdragen aan medicatieovergebruikshoofdpijn.",
-      "Omdat alle pijnstillers migraine veroorzaken.",
-      "Omdat medicatie de bloeddruk altijd verhoogt."
-    ],
-
-    correct: 1,
-
-    explanation:
-      "Frequent gebruik van hoofdpijnmedicatie kan bijdragen aan medicatieovergebruikshoofdpijn."
   }
 
-];
+  return shuffled;
+
+}
 
 
-let currentMigraineQuestion = 0;
+function findLearningTopic(topicId) {
 
-let selectedMigraineAnswer = null;
-
-
-const migraineSummary =
-  document.getElementById(
-    "migraine-summary"
-  );
-
-const migraineQuiz =
-  document.getElementById(
-    "migraine-quiz"
-  );
-
-const migraineSummaryButton =
-  document.getElementById(
-    "migraine-summary-button"
-  );
-
-const migraineQuizButton =
-  document.getElementById(
-    "migraine-quiz-button"
-  );
-
-const migraineSummaryBack =
-  document.getElementById(
-    "migraine-summary-back"
-  );
-
-const migraineQuizBack =
-  document.getElementById(
-    "migraine-quiz-back"
-  );
-
-const learningTopics =
-  document.getElementById(
-    "learning-topics"
-  );
-
-const learningQuestion =
-  document.getElementById(
-    "learning-question"
-  );
-
-const learningOptions =
-  document.getElementById(
-    "learning-options"
-  );
-
-const learningFeedback =
-  document.getElementById(
-    "learning-feedback"
-  );
-
-const learningNextButton =
-  document.getElementById(
-    "learning-next-button"
-  );
-
-const learningQuestionNumber =
-  document.getElementById(
-    "learning-question-number"
-  );
-
-const learningQuestionTotal =
-  document.getElementById(
-    "learning-question-total"
-  );
-
-
-function openMigraineSummary() {
-
-  learningTopics.classList.add(
-    "hidden"
-  );
-
-  migraineQuiz.classList.add(
-    "hidden"
-  );
-
-  migraineSummary.classList.remove(
-    "hidden"
-  );
-
-  window.scrollTo(
-    0,
-    0
+  return LEARNING_TOPICS.find(
+    topic => topic.id === topicId
   );
 
 }
 
 
-function openMigraineQuiz() {
+/*
+  Toont één van de drie schermen:
+  "topics", "summary" of "quiz".
+*/
+function showLearningView(view) {
 
-  learningTopics.classList.add(
-    "hidden"
-  );
+  learningTopicsElement.classList.toggle("hidden", view !== "topics");
+  learningSummaryElement.classList.toggle("hidden", view !== "summary");
+  learningQuizElement.classList.toggle("hidden", view !== "quiz");
 
-  migraineSummary.classList.add(
-    "hidden"
-  );
-
-  migraineQuiz.classList.remove(
-    "hidden"
-  );
-
-  currentMigraineQuestion = 0;
-
-  selectedMigraineAnswer = null;
-
-  learningQuestionTotal.textContent =
-    migraineLearningQuestions.length;
-
-  loadMigraineLearningQuestion();
-
-  window.scrollTo(
-    0,
-    0
-  );
+  window.scrollTo(0, 0);
 
 }
 
 
-function closeMigraineLearning() {
+function learningHeaderHtml(topic, label) {
 
-  migraineSummary.classList.add(
-    "hidden"
-  );
+  return `
+    <button
+      class="learning-back-button"
+      type="button"
+      data-learning-action="overview"
+    >
+      ← Terug naar leren
+    </button>
 
-  migraineQuiz.classList.add(
-    "hidden"
-  );
+    <div class="learning-detail-header">
 
-  learningTopics.classList.remove(
-    "hidden"
-  );
+      <span class="learning-detail-icon">
+        ${topic.icon}
+      </span>
 
-  window.scrollTo(
-    0,
-    0
-  );
-
-}
-
-
-function loadMigraineLearningQuestion() {
-
-  const currentQuestion =
-    migraineLearningQuestions[
-      currentMigraineQuestion
-    ];
-
-  selectedMigraineAnswer = null;
-
-  learningQuestionNumber.textContent =
-    currentMigraineQuestion + 1;
-
-  learningQuestion.textContent =
-    currentQuestion.question;
-
-  learningOptions.innerHTML =
-    "";
-
-  learningFeedback.classList.add(
-    "hidden"
-  );
-
-  learningNextButton.classList.add(
-    "hidden"
-  );
-
-
-  currentQuestion.options.forEach(
-    (
-      option,
-      index
-    ) => {
-
-      const button =
-        document.createElement(
-          "button"
-        );
-
-      button.type =
-        "button";
-
-      button.className =
-        "learning-option";
-
-      button.innerHTML = `
-        <span class="learning-option-letter">
-          ${String.fromCharCode(
-            65 + index
-          )}
+      <div>
+        <span class="learning-topic-label">
+          ${escapeHtml(label)}
         </span>
 
-        <span>
-          ${option}
-        </span>
+        <h2>
+          ${escapeHtml(topic.title)}
+        </h2>
+      </div>
+
+    </div>
+  `;
+
+}
+
+
+/* =========================================
+   LEREN - OVERZICHT
+========================================= */
+
+function renderLearningTopics() {
+
+  learningTopicsElement.innerHTML =
+    LEARNING_TOPICS.map(topic => {
+
+      const progress =
+        learningProgress[topic.id];
+
+      let scoreBadge =
+        `<span class="learning-score-badge">Nog niet geoefend</span>`;
+
+      if (progress) {
+
+        const perfect =
+          progress.best_score === progress.total_questions;
+
+        scoreBadge = `
+          <span class="learning-score-badge done ${perfect ? "perfect" : ""}">
+            ${perfect ? "🏆" : "✅"}
+            Beste score: ${progress.best_score}/${progress.total_questions}
+          </span>
+        `;
+
+      }
+
+      return `
+        <article class="learning-topic-card">
+
+          <div class="learning-topic-icon">
+            ${topic.icon}
+          </div>
+
+          <div class="learning-topic-content">
+
+            <span class="learning-topic-label">
+              ${escapeHtml(topic.source.name)}
+            </span>
+
+            <h3>
+              ${escapeHtml(topic.title)}
+            </h3>
+
+            <p>
+              ${escapeHtml(topic.description)}
+            </p>
+
+            ${scoreBadge}
+
+            <div class="learning-topic-actions">
+
+              <button
+                class="learning-action-button"
+                type="button"
+                data-learning-action="summary"
+                data-topic="${topic.id}"
+              >
+                📖 Samenvatting
+              </button>
+
+              <button
+                class="learning-action-button primary"
+                type="button"
+                data-learning-action="quiz"
+                data-topic="${topic.id}"
+              >
+                🧠 Oefenen (${topic.questions.length} vragen)
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
       `;
 
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          selectMigraineAnswer(
-            index
-          );
-
-        }
-      );
-
-
-      learningOptions.appendChild(
-        button
-      );
-
-    }
-  );
+    }).join("");
 
 }
 
 
-function selectMigraineAnswer(
-  answerIndex
-) {
+/* =========================================
+   LEREN - SAMENVATTING
+========================================= */
 
-  if (
-    selectedMigraineAnswer !== null
-  ) {
+function renderLearningSummary(topic) {
+
+  const keyPointsHtml =
+    topic.keyPoints.map(point => `
+      <div class="learning-keypoint">
+        <h4>
+          ${point.icon} ${escapeHtml(point.title)}
+        </h4>
+        <ul>
+          ${point.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+
+  const treatmentHtml =
+    topic.treatmentPlans.map(plan => `
+      <div class="learning-summary-section">
+
+        <h3>
+          💊 ${escapeHtml(plan.title)}
+        </h3>
+
+        <p class="learning-plan-subtitle">
+          ${escapeHtml(plan.subtitle)}
+        </p>
+
+        <ol class="learning-steps">
+          ${plan.steps.map(step => `
+            <li class="learning-step">
+
+              <span class="learning-step-label">
+                ${escapeHtml(step.label)}
+              </span>
+
+              <div class="learning-step-body">
+
+                <strong>
+                  ${escapeHtml(step.title)}
+                </strong>
+
+                ${step.drugs.length ? `
+                  <ul class="learning-drugs">
+                    ${step.drugs.map(drug => `
+                      <li>
+                        <span>${escapeHtml(drug.name)}</span>
+                        <span class="learning-drug-dose">${escapeHtml(drug.dose)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                ` : ""}
+
+                ${step.notes.map(note => `
+                  <p class="learning-step-note">${escapeHtml(note)}</p>
+                `).join("")}
+
+              </div>
+
+            </li>
+          `).join("")}
+        </ol>
+
+      </div>
+    `).join("");
+
+  const pharmacyIcons = {
+    warning: "⚠️",
+    advice: "💡",
+    refer: "🩺"
+  };
+
+  const pharmacyHtml =
+    topic.pharmacyPoints.map(point => `
+      <div class="learning-pharmacy-point ${point.type}">
+        <strong>
+          ${pharmacyIcons[point.type] || "•"} ${escapeHtml(point.title)}
+        </strong>
+        <p>
+          ${escapeHtml(point.text)}
+        </p>
+      </div>
+    `).join("");
+
+  learningSummaryElement.innerHTML = `
+
+    ${learningHeaderHtml(topic, topic.source.name)}
+
+    <div class="learning-summary">
+
+      <div class="learning-summary-intro">
+        <h3>In het kort</h3>
+        <p>${escapeHtml(topic.intro)}</p>
+      </div>
+
+      <div class="learning-keypoints">
+        ${keyPointsHtml}
+      </div>
+
+      ${treatmentHtml}
+
+      <div class="learning-summary-section">
+        <h3>🏥 Aandachtspunten voor de apotheek</h3>
+        <div class="learning-pharmacy-points">
+          ${pharmacyHtml}
+        </div>
+      </div>
+
+      <div class="learning-source">
+        <strong>Bron</strong>
+        <p>
+          Samenvatting gebaseerd op de ${escapeHtml(topic.source.name)},
+          gecontroleerd in ${escapeHtml(topic.lastChecked)}.
+          Raadpleeg altijd de actuele richtlijn.
+        </p>
+        <a
+          href="${escapeHtml(topic.source.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bekijk de richtlijn ↗
+        </a>
+      </div>
+
+      <button
+        class="learning-next-button"
+        type="button"
+        data-learning-action="quiz"
+        data-topic="${topic.id}"
+      >
+        🧠 Test jezelf (${topic.questions.length} vragen)
+      </button>
+
+    </div>
+  `;
+
+}
+
+
+function openLearningSummary(topicId) {
+
+  const topic = findLearningTopic(topicId);
+
+  if (!topic) {
+    return;
+  }
+
+  renderLearningSummary(topic);
+
+  showLearningView("summary");
+
+}
+
+
+/* =========================================
+   LEREN - QUIZ
+========================================= */
+
+function startLearningQuiz(topicId) {
+
+  const topic = findLearningTopic(topicId);
+
+  if (!topic) {
+    return;
+  }
+
+  /*
+    Vragen én antwoorden husselen.
+    Per antwoord onthouden we of het goed is,
+    zodat de volgorde niet meer uitmaakt.
+  */
+  const questions =
+    shuffleArray(topic.questions).map(question => ({
+      question: question.question,
+      explanation: question.explanation,
+      options: shuffleArray(
+        question.options.map((text, index) => ({
+          text,
+          isCorrect: index === question.correct
+        }))
+      )
+    }));
+
+  learningQuiz = {
+    topic,
+    questions,
+    index: 0,
+    score: 0,
+    answered: false,
+    mistakes: []
+  };
+
+  renderLearningQuestion();
+
+  showLearningView("quiz");
+
+}
+
+
+function renderLearningQuestion() {
+
+  const { topic, questions, index } = learningQuiz;
+
+  const question = questions[index];
+
+  const progressPercent =
+    (index / questions.length) * 100;
+
+  learningQuiz.answered = false;
+
+  learningQuizElement.innerHTML = `
+
+    ${learningHeaderHtml(topic, "Oefenen")}
+
+    <div class="learning-quiz-card">
+
+      <div class="learning-quiz-progress">
+        <span>
+          Vraag <strong>${index + 1}</strong> van <strong>${questions.length}</strong>
+        </span>
+        <span>
+          Score: <strong>${learningQuiz.score}</strong>
+        </span>
+      </div>
+
+      <div class="learning-progress-bar">
+        <div
+          class="learning-progress-fill"
+          style="width: ${progressPercent}%"
+        ></div>
+      </div>
+
+      <h3>
+        ${escapeHtml(question.question)}
+      </h3>
+
+      <div class="learning-options">
+        ${question.options.map((option, optionIndex) => `
+          <button
+            class="learning-option"
+            type="button"
+            data-learning-action="answer"
+            data-index="${optionIndex}"
+          >
+            <span class="learning-option-letter">
+              ${String.fromCharCode(65 + optionIndex)}
+            </span>
+            <span>
+              ${escapeHtml(option.text)}
+            </span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div
+        class="learning-feedback hidden"
+        id="learning-feedback"
+      ></div>
+
+      <button
+        class="learning-next-button hidden"
+        id="learning-next-button"
+        type="button"
+        data-learning-action="next"
+      >
+        ${index + 1 < questions.length ? "Volgende vraag →" : "Bekijk resultaat →"}
+      </button>
+
+    </div>
+  `;
+
+}
+
+
+function answerLearningQuestion(answerIndex) {
+
+  if (!learningQuiz || learningQuiz.answered) {
+    return;
+  }
+
+  learningQuiz.answered = true;
+
+  const question =
+    learningQuiz.questions[learningQuiz.index];
+
+  const chosen =
+    question.options[answerIndex];
+
+  const correctOption =
+    question.options.find(option => option.isCorrect);
+
+  const optionButtons =
+    learningQuizElement.querySelectorAll(".learning-option");
+
+  optionButtons.forEach((button, index) => {
+
+    button.disabled = true;
+
+    if (question.options[index].isCorrect) {
+      button.classList.add("correct");
+    }
+
+    if (index === answerIndex && !chosen.isCorrect) {
+      button.classList.add("incorrect");
+    }
+
+  });
+
+  if (chosen.isCorrect) {
+
+    learningQuiz.score++;
+
+    playCorrectSound();
+
+  } else {
+
+    learningQuiz.mistakes.push({
+      question: question.question,
+      chosen: chosen.text,
+      correct: correctOption.text,
+      explanation: question.explanation
+    });
+
+    playIncorrectSound();
+
+  }
+
+  const feedback =
+    document.getElementById("learning-feedback");
+
+  feedback.className =
+    `learning-feedback ${chosen.isCorrect ? "correct" : "incorrect"}`;
+
+  feedback.innerHTML = `
+    <strong>
+      ${chosen.isCorrect ? "✅ Goed!" : "❌ Niet helemaal."}
+    </strong>
+    <p>
+      ${escapeHtml(question.explanation)}
+    </p>
+  `;
+
+  document
+    .getElementById("learning-next-button")
+    .classList.remove("hidden");
+
+}
+
+
+function nextLearningQuestion() {
+
+  if (!learningQuiz) {
+    return;
+  }
+
+  learningQuiz.index++;
+
+  if (learningQuiz.index < learningQuiz.questions.length) {
+
+    renderLearningQuestion();
+
+    window.scrollTo(0, 0);
+
+  } else {
+
+    finishLearningQuiz();
+
+  }
+
+}
+
+
+function finishLearningQuiz() {
+
+  const { topic, score, questions, mistakes } = learningQuiz;
+
+  const total = questions.length;
+
+  const percentage =
+    Math.round((score / total) * 100);
+
+  let message =
+    "Lees de samenvatting nog eens door en probeer het opnieuw.";
+
+  if (percentage === 100) {
+    message = "Perfect! Je beheerst deze richtlijn. 🎉";
+  } else if (percentage >= 80) {
+    message = "Heel goed! Bekijk de vragen die je fout had nog even.";
+  } else if (percentage >= 60) {
+    message = "Op de goede weg. Herhaal de punten hieronder.";
+  }
+
+  if (percentage === 100) {
+    launchConfetti();
+  }
+
+  const mistakesHtml =
+    mistakes.length === 0
+      ? ""
+      : `
+        <div class="learning-mistakes">
+          <h3>
+            Om te herhalen (${mistakes.length})
+          </h3>
+          ${mistakes.map(mistake => `
+            <div class="learning-mistake">
+              <strong>${escapeHtml(mistake.question)}</strong>
+              <p class="learning-mistake-wrong">
+                ❌ Jouw antwoord: ${escapeHtml(mistake.chosen)}
+              </p>
+              <p class="learning-mistake-right">
+                ✅ Juist: ${escapeHtml(mistake.correct)}
+              </p>
+              <p class="learning-mistake-explanation">
+                ${escapeHtml(mistake.explanation)}
+              </p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+  learningQuizElement.innerHTML = `
+
+    ${learningHeaderHtml(topic, "Resultaat")}
+
+    <div class="learning-quiz-card learning-result">
+
+      <div class="learning-result-score">
+        ${score}/${total}
+      </div>
+
+      <p class="learning-result-percentage">
+        ${percentage}% goed
+      </p>
+
+      <p class="learning-result-message">
+        ${message}
+      </p>
+
+      <div class="learning-result-actions">
+
+        <button
+          class="learning-action-button primary"
+          type="button"
+          data-learning-action="quiz"
+          data-topic="${topic.id}"
+        >
+          🔄 Opnieuw oefenen
+        </button>
+
+        <button
+          class="learning-action-button"
+          type="button"
+          data-learning-action="summary"
+          data-topic="${topic.id}"
+        >
+          📖 Samenvatting lezen
+        </button>
+
+      </div>
+
+    </div>
+
+    ${mistakesHtml}
+  `;
+
+  window.scrollTo(0, 0);
+
+  saveLearningProgress(topic.id, score, total);
+
+  learningQuiz = null;
+
+}
+
+
+/* =========================================
+   LEREN - VOORTGANG (SUPABASE)
+========================================= */
+
+async function loadLearningProgress() {
+
+  learningProgress = {};
+
+  if (!currentUser) {
+    renderLearningTopics();
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient
+      .from("learning_progress")
+      .select("topic_id, best_score, total_questions, attempts")
+      .eq("user_id", currentUser.id);
+
+  if (error) {
+
+    console.error(
+      "Fout bij laden leervoortgang:",
+      error
+    );
+
+  } else {
+
+    data.forEach(row => {
+      learningProgress[row.topic_id] = row;
+    });
+
+  }
+
+  renderLearningTopics();
+
+}
+
+
+async function saveLearningProgress(topicId, score, total) {
+
+  if (!currentUser) {
+    return;
+  }
+
+  const previous =
+    learningProgress[topicId];
+
+  /*
+    De beste score blijft staan, tenzij de nieuwe
+    score beter is of het aantal vragen is veranderd.
+  */
+  const keepPrevious =
+    previous &&
+    previous.total_questions === total &&
+    previous.best_score >= score;
+
+  const row = {
+    user_id: currentUser.id,
+    topic_id: topicId,
+    best_score: keepPrevious ? previous.best_score : score,
+    total_questions: total,
+    last_score: score,
+    attempts: (previous?.attempts || 0) + 1,
+    updated_at: new Date().toISOString()
+  };
+
+  const { error } =
+    await supabaseClient
+      .from("learning_progress")
+      .upsert(row, { onConflict: "user_id,topic_id" });
+
+  if (error) {
+
+    console.error(
+      "Fout bij opslaan leervoortgang:",
+      error
+    );
 
     return;
 
   }
 
-  selectedMigraineAnswer =
-    answerIndex;
+  learningProgress[topicId] = row;
+
+  renderLearningTopics();
+
+}
 
 
-  const currentQuestion =
-    migraineLearningQuestions[
-      currentMigraineQuestion
-    ];
+/* =========================================
+   LEREN - KLIKKEN
+========================================= */
 
+learningPage?.addEventListener(
+  "click",
+  event => {
 
-  const optionButtons =
-    learningOptions.querySelectorAll(
-      ".learning-option"
-    );
+    const button =
+      event.target.closest("[data-learning-action]");
 
-
-  optionButtons.forEach(
-    (
-      button,
-      index
-    ) => {
-
-      if (
-        index === currentQuestion.correct
-      ) {
-
-        button.classList.add(
-          "correct"
-        );
-
-      }
-
-      if (
-        index === answerIndex &&
-        index !== currentQuestion.correct
-      ) {
-
-        button.classList.add(
-          "incorrect"
-        );
-
-      }
-
+    if (!button) {
+      return;
     }
-  );
 
+    const action = button.dataset.learningAction;
+    const topicId = button.dataset.topic;
 
-  learningFeedback.textContent =
-    currentQuestion.explanation;
+    if (action === "summary") {
+      openLearningSummary(topicId);
+    }
 
-  learningFeedback.classList.remove(
-    "hidden"
-  );
+    if (action === "quiz") {
+      startLearningQuiz(topicId);
+    }
 
+    if (action === "answer") {
+      answerLearningQuestion(Number(button.dataset.index));
+    }
 
-  if (
-    currentMigraineQuestion <
-    migraineLearningQuestions.length - 1
-  ) {
+    if (action === "next") {
+      nextLearningQuestion();
+    }
 
-    learningNextButton.textContent =
-      "Volgende vraag →";
-
-  } else {
-
-    learningNextButton.textContent =
-      "Afronden ✓";
-
-  }
-
-  learningNextButton.classList.remove(
-    "hidden"
-  );
-
-}
-
-
-function nextMigraineLearningQuestion() {
-
-  if (
-    currentMigraineQuestion <
-    migraineLearningQuestions.length - 1
-  ) {
-
-    currentMigraineQuestion++;
-
-    loadMigraineLearningQuestion();
-
-  } else {
-
-    learningQuestion.textContent =
-      "Goed gedaan! 🎉";
-
-    learningOptions.innerHTML = `
-      <div class="learning-feedback">
-        Je hebt de migraine-oefening afgerond.
-        Probeer de samenvatting nog eens te lezen
-        als je bepaalde vragen lastig vond.
-      </div>
-    `;
-
-    learningFeedback.classList.add(
-      "hidden"
-    );
-
-    learningNextButton.classList.add(
-      "hidden"
-    );
+    if (action === "overview") {
+      learningQuiz = null;
+      showLearningView("topics");
+    }
 
   }
-
-}
-
-
-migraineSummaryButton?.addEventListener(
-  "click",
-  openMigraineSummary
 );
 
-
-migraineQuizButton?.addEventListener(
-  "click",
-  openMigraineQuiz
-);
-
-
-migraineSummaryBack?.addEventListener(
-  "click",
-  closeMigraineLearning
-);
-
-
-migraineQuizBack?.addEventListener(
-  "click",
-  closeMigraineLearning
-);
-
-
-learningNextButton?.addEventListener(
-  "click",
-  nextMigraineLearningQuestion
-);
+renderLearningTopics();
 
 /* =========================================
    BUTTON CLICK SOUND
@@ -4360,6 +4722,9 @@ document.addEventListener(
     if (
       button.classList.contains(
         "option"
+      ) ||
+      button.classList.contains(
+        "learning-option"
       )
     ) {
       return;

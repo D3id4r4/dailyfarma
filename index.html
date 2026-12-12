@@ -496,347 +496,32 @@
     </h2>
 
     <p>
-      Leer aan de hand van korte samenvattingen en oefenvragen.
+      Richtlijnen in het kort: behandelplan, aandachtspunten voor de apotheek en een quiz per onderwerp.
     </p>
 
   </div>
 
 
-  <!-- OVERZICHT LEERONDERWERPEN -->
+  <!--
+    De inhoud van Leren staat in learning-data.js.
+    script.js bouwt hiermee de kaarten,
+    de samenvatting en de quiz op.
+  -->
 
   <div
     class="learning-topics"
     id="learning-topics"
-  >
-
-    <article class="learning-topic-card">
-
-      <div class="learning-topic-icon">
-        🧠
-      </div>
-
-      <div class="learning-topic-content">
-
-        <span class="learning-topic-label">
-          NHG-Standaard Hoofdpijn
-        </span>
-
-        <h3>
-          Migraine
-        </h3>
-
-        <p>
-          Leer de belangrijkste punten over diagnostiek,
-          behandeling en begeleiding bij migraine.
-        </p>
-
-        <div class="learning-topic-actions">
-
-          <button
-            class="learning-action-button"
-            type="button"
-            id="migraine-summary-button"
-          >
-            📖 Samenvatting
-          </button>
-
-          <button
-            class="learning-action-button primary"
-            type="button"
-            id="migraine-quiz-button"
-          >
-            🧠 Oefenen
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-  </div>
-
-
-  <!-- MIGRAINE SAMENVATTING -->
+  ></div>
 
   <section
     class="learning-detail hidden"
-    id="migraine-summary"
-  >
-
-    <button
-      class="learning-back-button"
-      id="migraine-summary-back"
-      type="button"
-    >
-      ← Terug naar leren
-    </button>
-
-
-    <div class="learning-detail-header">
-
-      <span class="learning-detail-icon">
-        🧠
-      </span>
-
-      <div>
-
-        <span class="learning-topic-label">
-          NHG-Standaard Hoofdpijn
-        </span>
-
-        <h2>
-          Migraine
-        </h2>
-
-      </div>
-
-    </div>
-
-
-    <div class="learning-summary">
-
-      <div class="learning-summary-intro">
-
-        <h3>
-          In het kort
-        </h3>
-
-        <p>
-          Migraine is een neurologische aandoening die zich
-          uit in aanvallen van hoofdpijn, vaak met
-          misselijkheid en/of overgevoeligheid voor licht
-          en geluid. De diagnose wordt voornamelijk op basis
-          van het klachtenpatroon gesteld.
-        </p>
-
-      </div>
-
-
-      <div class="learning-summary-section">
-
-        <h3>
-          🧠 Typische kenmerken
-        </h3>
-
-        <ul>
-
-          <li>
-            Vaak eenzijdige hoofdpijn.
-          </li>
-
-          <li>
-            De pijn is vaak kloppend of pulserend.
-          </li>
-
-          <li>
-            De pijn kan toenemen bij lichamelijke activiteit.
-          </li>
-
-          <li>
-            Misselijkheid en/of braken kan optreden.
-          </li>
-
-          <li>
-            Overgevoeligheid voor licht en geluid komt vaak voor.
-          </li>
-
-        </ul>
-
-      </div>
-
-
-      <div class="learning-summary-section">
-
-        <h3>
-          ✨ Aura
-        </h3>
-
-        <p>
-          Bij sommige patiënten wordt migraine voorafgegaan
-          door een aura. Hierbij kunnen bijvoorbeeld tijdelijke
-          visuele verschijnselen optreden.
-        </p>
-
-      </div>
-
-
-      <div class="learning-summary-section">
-
-        <h3>
-          💊 Behandeling van een aanval
-        </h3>
-
-        <p>
-          De behandeling van een migraineaanval is gericht
-          op het verminderen of stoppen van de klachten.
-          Afhankelijk van de situatie kunnen pijnstillers,
-          NSAID's of een triptaan worden gebruikt.
-        </p>
-
-      </div>
-
-
-      <div class="learning-summary-section">
-
-        <h3>
-          🛡️ Preventieve behandeling
-        </h3>
-
-        <p>
-          Bij patiënten met frequente of belastende aanvallen
-          kan preventieve behandeling worden overwogen.
-          Hierbij spelen onder andere de frequentie van de
-          aanvallen, de ernst van de klachten en de voorkeur
-          van de patiënt een rol.
-        </p>
-
-      </div>
-
-
-      <div class="learning-summary-section">
-
-        <h3>
-          ⚠️ Belangrijk voor de apotheek
-        </h3>
-
-        <ul>
-
-          <li>
-            Let op het gebruik van acute medicatie.
-          </li>
-
-          <li>
-            Bespreek het juiste gebruik van de voorgeschreven
-            geneesmiddelen.
-          </li>
-
-          <li>
-            Let op mogelijke bijwerkingen en contra-indicaties.
-          </li>
-
-          <li>
-            Bij frequent gebruik van hoofdpijnmedicatie kan
-            medicatieovergebruikshoofdpijn een aandachtspunt zijn.
-          </li>
-
-        </ul>
-
-      </div>
-
-
-      <div class="learning-source">
-
-        <strong>
-          Bron
-        </strong>
-
-        <p>
-          Samenvatting gebaseerd op de
-          NHG-Standaard Hoofdpijn.
-        </p>
-
-        <a
-          href="https://richtlijnen.nhg.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Bekijk de NHG-Richtlijnen ↗
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- MIGRAINE OEFENEN -->
+    id="learning-summary"
+  ></section>
 
   <section
     class="learning-detail hidden"
-    id="migraine-quiz"
-  >
-
-    <button
-      class="learning-back-button"
-      id="migraine-quiz-back"
-      type="button"
-    >
-      ← Terug naar leren
-    </button>
-
-
-    <div class="learning-detail-header">
-
-      <span class="learning-detail-icon">
-        🧠
-      </span>
-
-      <div>
-
-        <span class="learning-topic-label">
-          Oefenen
-        </span>
-
-        <h2>
-          Migraine
-        </h2>
-
-      </div>
-
-    </div>
-
-
-    <div
-      class="learning-quiz-card"
-      id="learning-quiz-card"
-    >
-
-      <div class="learning-quiz-progress">
-
-        Vraag
-        <strong id="learning-question-number">
-          1
-        </strong>
-        van
-        <strong id="learning-question-total">
-          5
-        </strong>
-
-      </div>
-
-
-      <h3
-        id="learning-question"
-      >
-        Vraag wordt geladen...
-      </h3>
-
-
-      <div
-        class="learning-options"
-        id="learning-options"
-      ></div>
-
-
-      <div
-        class="learning-feedback hidden"
-        id="learning-feedback"
-      ></div>
-
-
-      <button
-        class="learning-next-button hidden"
-        id="learning-next-button"
-        type="button"
-      >
-        Volgende vraag →
-      </button>
-
-    </div>
-
-  </section>
+    id="learning-quiz"
+  ></section>
 
 </section>
 
@@ -1525,6 +1210,7 @@
 
   <!-- APP -->
 
+  <script src="learning-data.js"></script>
   <script src="script.js"></script>
 
 </body>
