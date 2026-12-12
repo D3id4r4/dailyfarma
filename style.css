@@ -8,7 +8,6 @@
   box-sizing: border-box;
 }
 
-
 /* =========================
    BASIS
 ========================= */
@@ -30,7 +29,6 @@ button {
 .hidden {
   display: none !important;
 }
-
 
 /* =========================
    HEADER
@@ -82,7 +80,6 @@ button {
   cursor: pointer;
 }
 
-
 /* =========================
    MAIN
 ========================= */
@@ -114,7 +111,6 @@ button {
   color: #6b7280;
   font-size: 14px;
 }
-
 
 /* =========================
    DAILY CARD
@@ -149,7 +145,6 @@ button {
   font-size: 12px;
   background: rgba(255, 255, 255, 0.2);
 }
-
 
 /* =========================
    QUIZ
@@ -225,7 +220,6 @@ button {
   line-height: 1.45;
 }
 
-
 /* =========================
    OPTIONS
 ========================= */
@@ -293,14 +287,12 @@ button {
   color: white;
 }
 
-
 /* =========================
    BUTTONS
 ========================= */
 
 .submit-btn,
-.next-btn,
-.case-start-btn {
+.next-btn {
   width: 100%;
   margin-top: 20px;
   padding: 15px;
@@ -320,20 +312,6 @@ button {
 /* =========================
    STUDIEJAAR AANPASSEN
 ========================= */
-
-.profile-study-edit {
-  margin-top: 14px;
-  width: 100%;
-}
-
-.profile-study-edit label {
-  display: block;
-  margin-bottom: 8px;
-
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-}
 
 #profile-study-year-select {
   width: 100%;
@@ -457,7 +435,6 @@ button {
   color: #4b5563;
 }
 
-
 /* =========================
    SCORE
 ========================= */
@@ -473,7 +450,6 @@ button {
   font-size: 14px;
   box-shadow: 0 5px 15px rgba(31, 41, 55, 0.04);
 }
-
 
 /* =========================
    CALENDAR
@@ -566,118 +542,6 @@ button {
   color: #d78a00;
 }
 
-
-/* =========================
-   CATEGORIES
-========================= */
-/* =========================
-   CATEGORY HEARTS
-========================= */
-
-.category-hearts-card {
-  margin-bottom: 18px;
-  padding: 18px;
-  border: 1px solid #e1e5ec;
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.05);
-}
-
-.category-hearts-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.category-hearts-header strong {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 15px;
-}
-
-.category-hearts-header p {
-  margin: 0;
-  font-size: 12px;
-  color: #8a919c;
-}
-
-.category-hearts {
-  display: flex;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.category-heart {
-  font-size: 23px;
-  line-height: 1;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease,
-    filter 0.2s ease;
-}
-
-.category-heart.active {
-  opacity: 1;
-}
-
-.category-heart.empty {
-  opacity: 0.2;
-  filter: grayscale(1);
-}
-
-.category-hearts-timer {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #edf0f4;
-  font-size: 11px;
-  color: #8a919c;
-}
-
-.category-card:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.category-card:disabled:hover {
-  background: #ffffff;
-  border-color: #e1e5ec;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.category-card {
-  padding: 20px 14px;
-  border: 1px solid #e1e5ec;
-  border-radius: 18px;
-  background: #ffffff;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.05);
-}
-
-.category-icon {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 30px;
-}
-
-.category-card h3 {
-  margin-bottom: 6px;
-  font-size: 15px;
-}
-
-.category-card p {
-  font-size: 12px;
-  color: #8a919c;
-}
-
-
 /* =========================
    PROFILE
 ========================= */
@@ -750,30 +614,6 @@ button {
   margin-bottom: 20px;
 }
 
-.progress-item {
-  margin-bottom: 18px;
-}
-
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 13px;
-}
-
-.progress-bar {
-  height: 9px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #edf0f5;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #5e82e8, #64c89e);
-}
-
 /* =========================
    PROFIEL RESET
 ========================= */
@@ -824,18 +664,6 @@ button {
   box-shadow: none;
 }
 
-.profile-settings {
-  width: 100%;
-  margin-top: 18px;
-  padding: 15px;
-  border: none;
-  border-radius: 14px;
-  background: white;
-  color: #4b5563;
-  cursor: pointer;
-}
-
-
 /* =========================
    FOOTER
 ========================= */
@@ -846,7 +674,6 @@ footer {
   color: #9ca3af;
   font-size: 12px;
 }
-
 
 /* =========================
    BOTTOM NAVIGATION
@@ -886,7 +713,6 @@ footer {
   color: #5277df;
   font-weight: bold;
 }
-
 
 /* =========================
    MODALS
@@ -947,7 +773,6 @@ footer {
   cursor: pointer;
 }
 
-
 /* =========================
    CALCULATOR
 ========================= */
@@ -1005,7 +830,6 @@ footer {
   cursor: pointer;
 }
 
-
 /* =========================
    MOBILE
 ========================= */
@@ -1046,7 +870,6 @@ footer {
     );
 }
 
-
 .auth-card {
   width: 100%;
   max-width: 430px;
@@ -1063,7 +886,6 @@ footer {
 
   text-align: center;
 }
-
 
 .auth-logo {
   width: 70px;
@@ -1087,11 +909,9 @@ footer {
     );
 }
 
-
 .auth-card h1 {
   font-size: 28px;
 }
-
 
 .auth-subtitle {
   margin-top: 8px;
@@ -1101,7 +921,6 @@ footer {
   font-size: 14px;
   line-height: 1.5;
 }
-
 
 /* TABS */
 
@@ -1123,7 +942,6 @@ footer {
   background: #f1f3f7;
 }
 
-
 .auth-tab {
   padding: 12px;
 
@@ -1140,7 +958,6 @@ footer {
   font-weight: 600;
 }
 
-
 .auth-tab.active {
   background: white;
 
@@ -1150,7 +967,6 @@ footer {
     0 3px 10px
     rgba(31, 41, 55, 0.08);
 }
-
 
 /* FORM */
 
@@ -1162,7 +978,6 @@ footer {
   text-align: left;
 }
 
-
 .auth-form label {
   margin:
     14px 0 7px;
@@ -1173,7 +988,6 @@ footer {
 
   color: #4b5563;
 }
-
 
 .auth-form input,
 .auth-form select {
@@ -1193,7 +1007,6 @@ footer {
   font-size: 14px;
 }
 
-
 .auth-form input:focus,
 .auth-form select:focus {
   border-color: #6688f1;
@@ -1202,7 +1015,6 @@ footer {
     0 0 0 3px
     rgba(102, 136, 241, 0.1);
 }
-
 
 .auth-submit {
   width: 100%;
@@ -1231,13 +1043,11 @@ footer {
   cursor: pointer;
 }
 
-
 .auth-submit:disabled {
   opacity: 0.7;
 
   cursor: wait;
 }
-
 
 .auth-message {
   min-height: 20px;
@@ -1251,16 +1061,13 @@ footer {
   color: #6b7280;
 }
 
-
 .auth-message.error {
   color: #c84646;
 }
 
-
 .auth-message.success {
   color: #258056;
 }
-
 
 /* HEADER */
 
@@ -1271,7 +1078,6 @@ footer {
 
   gap: 8px;
 }
-
 
 .logout-btn {
   padding:
@@ -1289,7 +1095,6 @@ footer {
 
   cursor: pointer;
 }
-
 
 @media (max-width: 480px) {
 
@@ -1334,9 +1139,7 @@ body.dark-mode .quiz-card,
 body.dark-mode .calendar-card,
 body.dark-mode .progress-card,
 body.dark-mode .score-info,
-body.dark-mode .category-card,
-body.dark-mode .stat-card,
-body.dark-mode .profile-settings {
+body.dark-mode .stat-card {
   background: #1f2937;
   color: #f3f4f6;
 }
@@ -1344,7 +1147,6 @@ body.dark-mode .profile-settings {
 /* TEKST */
 body.dark-mode .page-heading p,
 body.dark-mode .profile-header p,
-body.dark-mode .category-card p,
 body.dark-mode .feedback p,
 body.dark-mode .streak-card p {
   color: #9ca3af;
@@ -1426,10 +1228,6 @@ body.dark-mode .feedback.incorrect-feedback {
 }
 
 /* PROFIEL */
-body.dark-mode .progress-bar {
-  background: #374151;
-}
-
 body.dark-mode .reset-profile-button {
   background: #3d2424;
   border-color: #704040;
@@ -1548,36 +1346,6 @@ body.dark-mode footer {
   color: #6b7280;
 }
 
-body.dark .profile-study-edit label {
-  color: #9ca3af;
-}
-
-body.dark #profile-study-year-select {
-  background: #1f2937;
-  border-color: #374151;
-  color: #f9fafb;
-}
-
-body.dark #profile-study-year-select:hover,
-body.dark #profile-study-year-select:focus {
-  background: #111827;
-  border-color: #6688f1;
-}
-
-body.dark #profile-study-year-select option {
-  background: #1f2937;
-  color: #f9fafb;
-}
-
-body.dark #save-study-year-button {
-  background: #ffffff;
-  color: #111827;
-}
-
-body.dark #save-study-year-button:hover {
-  background: #e5e7eb;
-}
-
 /* =========================================
    CONFETTI
 ========================================= */
@@ -1615,22 +1383,6 @@ body.dark #save-study-year-button:hover {
 }
 
 /* =========================================
-   CATEGORY QUIZ
-========================================= */
-
-.category-quiz-area {
-  width: 100%;
-}
-
-.category-quiz-area .quiz-card {
-  margin-top: 18px;
-}
-
-.category-quiz-area .score-info {
-  margin-bottom: 20px;
-}
-
-/* =========================================
    VERBETERDE LIGHT MODE
    =========================
    Alleen light mode.
@@ -1660,7 +1412,6 @@ body {
   color: #374151;
 }
 
-
 /* =========================
    PAGINA
 ========================= */
@@ -1668,7 +1419,6 @@ body {
 .page-heading p {
   color: #596273;
 }
-
 
 /* =========================
    KAARTEN
@@ -1681,7 +1431,6 @@ body {
   border-color: #dce1e7;
   box-shadow: 0 6px 20px rgba(31, 41, 55, 0.07);
 }
-
 
 /* =========================
    QUIZ
@@ -1707,7 +1456,6 @@ body {
   border-color: #587ee8;
 }
 
-
 /* =========================
    TAGS
 ========================= */
@@ -1716,7 +1464,6 @@ body {
   background: #e6e9ed;
   color: #4b5563;
 }
-
 
 /* =========================
    ACTIEKNOPPEN
@@ -1736,7 +1483,6 @@ body {
   color: #806000;
 }
 
-
 /* =========================
    FEEDBACK
 ========================= */
@@ -1749,7 +1495,6 @@ body {
   color: #4b5563;
 }
 
-
 /* =========================
    SCORE
 ========================= */
@@ -1758,7 +1503,6 @@ body {
   background: #f8f9fb;
   border-color: #dce1e7;
 }
-
 
 /* =========================
    KALENDER
@@ -1791,7 +1535,6 @@ body {
   color: #246b4b;
 }
 
-
 /* =========================
    STREAK
 ========================= */
@@ -1803,27 +1546,6 @@ body {
 .streak-card p {
   color: #6f5d3b;
 }
-
-
-/* =========================
-   CATEGORIEËN
-========================= */
-
-.category-card {
-  background: #f8f9fb;
-  border-color: #dce1e7;
-  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.06);
-}
-
-.category-card:hover {
-  background: #f1f3f6;
-  border-color: #cbd2dc;
-}
-
-.category-card p {
-  color: #667085;
-}
-
 
 /* =========================
    PROFIEL
@@ -1843,14 +1565,9 @@ body {
   color: #667085;
 }
 
-
 /* =========================
    STUDIEJAAR
 ========================= */
-
-.profile-study-edit label {
-  color: #596273;
-}
 
 #profile-study-year-select {
   background: #f1f3f6;
@@ -1872,7 +1589,6 @@ body {
   background: #f8f9fb;
   color: #1f2937;
 }
-
 
 /* =========================
    RESET PROFIEL
@@ -1926,7 +1642,6 @@ body.dark-mode .quiz-card .question {
   transform: translateY(-1px);
 }
 
-
 /* INSTELLINGEN PANEL */
 
 .settings-panel {
@@ -1937,7 +1652,6 @@ body.dark-mode .quiz-card .question {
   border: 1px solid #dce1e7;
   border-radius: 18px;
 }
-
 
 /* HEADER */
 
@@ -1960,7 +1674,6 @@ body.dark-mode .quiz-card .question {
   font-size: 13px;
   color: #667085;
 }
-
 
 /* TERUG KNOP */
 
@@ -1991,7 +1704,6 @@ body.dark-mode .quiz-card .question {
   transform: scale(0.95);
 }
 
-
 /* INSTELLING SECTIES */
 
 .settings-section {
@@ -2020,7 +1732,6 @@ body.dark-mode .quiz-card .question {
 
   color: #667085;
 }
-
 
 /* STUDIEJAAR */
 
@@ -2058,7 +1769,6 @@ body.dark-mode .quiz-card .question {
     0 0 0 3px rgba(102, 136, 241, 0.12);
 }
 
-
 /* OPSLAAN */
 
 #save-study-year-button {
@@ -2092,7 +1802,6 @@ body.dark-mode .quiz-card .question {
   box-shadow:
     0 5px 12px rgba(0, 0, 0, 0.12);
 }
-
 
 /* GEVAARLIJKE INSTELLINGEN */
 
@@ -2134,7 +1843,6 @@ body.dark-mode .quiz-card .question {
 .reset-profile-button:active {
   transform: scale(0.98);
 }
-
 
 /* =========================================
    DARK MODE
@@ -2363,7 +2071,6 @@ body.dark-mode .reset-profile-button:hover {
   font-size: 14px;
 }
 
-
 /* =========================================
    ACHIEVEMENT NOTIFICATIE
 ========================================= */
@@ -2450,7 +2157,6 @@ body.dark-mode .reset-profile-button:hover {
 
 }
 
-
 /* =========================================
    ACHIEVEMENTS DARK MODE
 ========================================= */
@@ -2504,61 +2210,6 @@ body.dark-mode .achievement-info p {
     grid-template-columns: 1fr;
   }
 
-}
-
-/* TERUG NAAR CATEGORIEËN */
-
-.back-to-categories-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  margin-bottom: 16px;
-  padding: 10px 14px;
-
-  border: 1px solid #d8dee8;
-  border-radius: 12px;
-
-  background: #f8f9fb;
-  color: #4b5563;
-
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.back-to-categories-button:hover {
-  background: #eef1f5;
-  border-color: #c7ced9;
-  transform: translateX(-2px);
-  box-shadow: 0 4px 10px rgba(31, 41, 55, 0.08);
-}
-
-.back-to-categories-button:active {
-  transform: translateX(0);
-  box-shadow: none;
-}
-
-
-/* DARK MODE */
-
-body.dark-mode .back-to-categories-button {
-  background: #273449;
-  border-color: #4b5563;
-  color: #f3f4f6;
-}
-
-body.dark-mode .back-to-categories-button:hover {
-  background: #334155;
-  border-color: #667085;
 }
 
 /* =========================================
@@ -2651,7 +2302,6 @@ body.dark-mode .back-to-categories-button:hover {
   color: #667085;
 }
 
-
 /* =========================================
    NASLAGWERK - DARK MODE
 ========================================= */
@@ -2734,34 +2384,6 @@ body.dark-mode .email-reminder-toggle:hover {
 }
 
 /* =========================
-   CATEGORY HEARTS DARK MODE
-========================= */
-
-body.dark-mode .category-hearts-card {
-  background: #1f2937;
-  border-color: #374151;
-  color: #f3f4f6;
-}
-
-body.dark-mode .category-hearts-header p {
-  color: #9ca3af;
-}
-
-body.dark-mode .category-hearts-timer {
-  border-color: #374151;
-  color: #9ca3af;
-}
-
-body.dark-mode .category-card:disabled {
-  opacity: 0.35;
-}
-
-body.dark-mode .category-card:disabled:hover {
-  background: #1f2937;
-  border-color: #374151;
-}
-
-/* =========================
    LEREN
 ========================= */
 
@@ -2769,7 +2391,6 @@ body.dark-mode .category-card:disabled:hover {
   display: grid;
   gap: 16px;
 }
-
 
 .learning-topic-card {
   display: flex;
@@ -2780,7 +2401,6 @@ body.dark-mode .category-card:disabled:hover {
   border-radius: 18px;
   box-shadow: 0 5px 18px rgba(31, 41, 55, 0.05);
 }
-
 
 .learning-topic-icon {
   width: 48px;
@@ -2797,11 +2417,9 @@ body.dark-mode .category-card:disabled:hover {
   font-size: 25px;
 }
 
-
 .learning-topic-content {
   flex: 1;
 }
-
 
 .learning-topic-label {
   display: block;
@@ -2812,12 +2430,10 @@ body.dark-mode .category-card:disabled:hover {
   color: #8a919c;
 }
 
-
 .learning-topic-content h3 {
   margin: 0 0 7px;
   font-size: 18px;
 }
-
 
 .learning-topic-content p {
   margin: 0;
@@ -2827,13 +2443,11 @@ body.dark-mode .category-card:disabled:hover {
   color: #707783;
 }
 
-
 .learning-topic-actions {
   display: flex;
   gap: 10px;
   margin-top: 16px;
 }
-
 
 .learning-action-button {
   padding: 10px 14px;
@@ -2850,23 +2464,19 @@ body.dark-mode .category-card:disabled:hover {
   cursor: pointer;
 }
 
-
 .learning-action-button.primary {
   background: #374151;
   border-color: #374151;
   color: #ffffff;
 }
 
-
 .learning-action-button:hover {
   transform: translateY(-1px);
 }
 
-
 .learning-detail {
   margin-top: 18px;
 }
-
 
 .learning-back-button {
   margin-bottom: 16px;
@@ -2882,7 +2492,6 @@ body.dark-mode .category-card:disabled:hover {
   cursor: pointer;
 }
 
-
 .learning-detail-header {
   display: flex;
   align-items: center;
@@ -2890,7 +2499,6 @@ body.dark-mode .category-card:disabled:hover {
 
   margin-bottom: 18px;
 }
-
 
 .learning-detail-icon {
   width: 48px;
@@ -2906,17 +2514,14 @@ body.dark-mode .category-card:disabled:hover {
   font-size: 24px;
 }
 
-
 .learning-detail-header h2 {
   margin: 0;
 }
-
 
 .learning-summary {
   display: grid;
   gap: 14px;
 }
-
 
 .learning-summary-intro,
 .learning-summary-section,
@@ -2929,12 +2534,10 @@ body.dark-mode .category-card:disabled:hover {
   border-radius: 16px;
 }
 
-
 .learning-summary h3 {
   margin: 0 0 9px;
   font-size: 15px;
 }
-
 
 .learning-summary p {
   margin: 0;
@@ -2943,7 +2546,6 @@ body.dark-mode .category-card:disabled:hover {
   line-height: 1.65;
   color: #4b5563;
 }
-
 
 .learning-summary ul {
   margin: 0;
@@ -2954,33 +2556,27 @@ body.dark-mode .category-card:disabled:hover {
   color: #4b5563;
 }
 
-
 .learning-summary li {
   margin-bottom: 5px;
 }
 
-
 .learning-source {
   font-size: 12px;
 }
-
 
 .learning-source strong {
   display: block;
   margin-bottom: 5px;
 }
 
-
 .learning-source p {
   margin-bottom: 8px;
 }
-
 
 .learning-source a {
   color: #4b5563;
   font-weight: 600;
 }
-
 
 .learning-quiz-progress {
   margin-bottom: 14px;
@@ -2989,7 +2585,6 @@ body.dark-mode .category-card:disabled:hover {
   color: #8a919c;
 }
 
-
 .learning-quiz-card h3 {
   margin: 0 0 18px;
 
@@ -2997,12 +2592,10 @@ body.dark-mode .category-card:disabled:hover {
   line-height: 1.5;
 }
 
-
 .learning-options {
   display: grid;
   gap: 10px;
 }
-
 
 .learning-option {
   width: 100%;
@@ -3024,34 +2617,28 @@ body.dark-mode .category-card:disabled:hover {
   cursor: pointer;
 }
 
-
 .learning-option:hover {
   border-color: #9ca3af;
 }
 
-
 .learning-option.selected {
   border-color: #374151;
 }
-
 
 .learning-option.correct {
   border-color: #6b7280;
   background: #f1f3f5;
 }
 
-
 .learning-option.incorrect {
   border-color: #9ca3af;
   background: #f5f5f5;
 }
 
-
 .learning-option-letter {
   font-weight: 700;
   flex-shrink: 0;
 }
-
 
 .learning-feedback {
   margin-top: 14px;
@@ -3064,7 +2651,6 @@ body.dark-mode .category-card:disabled:hover {
   font-size: 12px;
   line-height: 1.5;
 }
-
 
 .learning-next-button {
   width: 100%;
@@ -3083,7 +2669,6 @@ body.dark-mode .category-card:disabled:hover {
   cursor: pointer;
 }
 
-
 /* =========================
    LEREN - DONKERE MODUS
 ========================= */
@@ -3097,12 +2682,10 @@ body.dark-mode .learning-quiz-card {
   border-color: #374151;
 }
 
-
 body.dark-mode .learning-topic-icon,
 body.dark-mode .learning-detail-icon {
   background: #374151;
 }
-
 
 body.dark-mode .learning-topic-content p,
 body.dark-mode .learning-summary p,
@@ -3110,13 +2693,11 @@ body.dark-mode .learning-summary ul {
   color: #d1d5db;
 }
 
-
 body.dark-mode .learning-action-button {
   background: #374151;
   border-color: #4b5563;
   color: #f3f4f6;
 }
-
 
 body.dark-mode .learning-action-button.primary,
 body.dark-mode .learning-next-button {
@@ -3125,18 +2706,15 @@ body.dark-mode .learning-next-button {
   color: #1f2937;
 }
 
-
 body.dark-mode .learning-option {
   background: #1f2937;
   border-color: #374151;
   color: #f3f4f6;
 }
 
-
 body.dark-mode .learning-option.selected {
   border-color: #9ca3af;
 }
-
 
 body.dark-mode .learning-option.correct,
 body.dark-mode .learning-option.incorrect,
