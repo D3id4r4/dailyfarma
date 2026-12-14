@@ -407,6 +407,393 @@ const LEARNING_TOPICS = [
           "Opioïden worden bij migraine afgeraden: ze werken matig en geven risico op afhankelijkheid en medicatieovergebruikshoofdpijn."
       }
     ]
+  },
+
+  {
+    id: "copd",
+    icon: "🫁",
+    title: "COPD",
+
+    source: {
+      name: "NHG-Standaard COPD",
+      url: "https://richtlijnen.nhg.org/standaarden/copd"
+    },
+
+    lastChecked: "december 2026",
+
+    description:
+      "Het stappenplan met luchtwegverwijders en ICS, de behandeling van een longaanval en inhalatie-instructie aan de balie.",
+
+    intro:
+      "COPD is een chronische, langzaam verergerende longziekte met blijvend verminderde longfunctie, meestal door roken. De diagnose wordt gesteld met spirometrie. De behandeling bestaat uit stoppen met roken, bewegen en een stappenplan met inhalatiemedicatie. Een acute verergering heet een longaanval (vroeger: exacerbatie).",
+
+    keyPoints: [
+      {
+        icon: "🔎",
+        title: "Kenmerken en diagnose",
+        items: [
+          "Meestal ouder dan 40 jaar, vaak (ex-)roker.",
+          "Klachten: benauwdheid, hoesten en slijm opgeven.",
+          "Diagnose met spirometrie: FEV1/FVC kleiner dan 0,7 na luchtwegverwijding.",
+          "De longfunctie blijft verminderd, ook bij optimale behandeling."
+        ]
+      },
+      {
+        icon: "⚖️",
+        title: "Verschil met astma",
+        items: [
+          "COPD: vaak boven de 40, door roken of irriterende stoffen, geleidelijk erger.",
+          "Astma: alle leeftijden, door allergie of overgevoeligheid.",
+          "Bij astma is de longfunctie met medicatie overwegend normaal, bij COPD blijvend verminderd."
+        ]
+      },
+      {
+        icon: "🚬",
+        title: "Risicofactoren",
+        items: [
+          "Roken is verreweg de belangrijkste oorzaak.",
+          "10 tot 15% van de rokers krijgt COPD, bij zware rokers bijna 50%.",
+          "Ook: fijnstof, alfa-1-antitrypsinedeficiëntie en chronisch inademen van kleine deeltjes (bijv. drugs)."
+        ]
+      },
+      {
+        icon: "📊",
+        title: "Verhoogde ziektelast",
+        items: [
+          "Klachten: MRC 3 of hoger, of CCQ 2 of hoger.",
+          "Longaanvallen: 2 of meer per jaar met prednisolon, of 1 ziekenhuisopname.",
+          "Voeding: ongewenst gewichtsverlies (meer dan 5% per maand of 10% per half jaar) of BMI onder 21.",
+          "Longfunctie: FEV1 onder 50% van voorspeld of onder 1,5 liter, of snelle achteruitgang."
+        ]
+      },
+      {
+        icon: "🌿",
+        title: "Zonder medicijnen",
+        items: [
+          "Stoppen met roken is de belangrijkste behandeling.",
+          "Voldoende bewegen en letten op voeding en gewicht.",
+          "Zelfmanagement met een individueel zorgplan: weten wat te doen als klachten erger worden."
+        ]
+      }
+    ],
+
+    treatmentPlans: [
+      {
+        title: "Stappenplan onderhoudsbehandeling",
+        subtitle:
+          "Kies de stap op basis van de klachten. Controleer in de instelfase elke 6 weken. Werkt het onvoldoende, controleer dan eerst de inhalatietechniek, de therapietrouw en de tevredenheid met de inhalator.",
+        steps: [
+          {
+            label: "Stap 1",
+            title: "Kortwerkend, zo nodig",
+            drugs: [
+              { name: "Salbutamol, terbutaline", dose: "SABA" },
+              { name: "Ipratropium", dose: "SAMA" }
+            ],
+            notes: [
+              "Voor weinig klachten en geen longaanvallen.",
+              "Geen voorkeur voor SABA of SAMA.",
+              "Kortwerkend als onderhoud (4x per dag) wordt niet aanbevolen: ga dan naar stap 2."
+            ]
+          },
+          {
+            label: "Stap 2",
+            title: "Eén langwerkende luchtwegverwijder",
+            drugs: [
+              { name: "Tiotropium, glycopyrronium, umeclidinium, aclidinium", dose: "LAMA" },
+              { name: "Formoterol, salmeterol, indacaterol, olodaterol", dose: "LABA" }
+            ],
+            notes: [
+              "LAMA heeft een lichte voorkeur: beschermt mogelijk iets beter tegen longaanvallen.",
+              "Kies een LABA bij (een voorgeschiedenis van) urineretentie, glaucoom of refluxziekte.",
+              "Bij bijwerkingen overstappen naar de andere groep. Bij alleen onvoldoende effect heeft wisselen weinig zin: ga naar stap 3."
+            ]
+          },
+          {
+            label: "Stap 3",
+            title: "LAMA + LABA",
+            drugs: [
+              { name: "Combinatiepreparaat LAMA/LABA", dose: "onderhoud" }
+            ],
+            notes: [
+              "Bij aanhoudende klachten ondanks één langwerkende luchtwegverwijder.",
+              "Het extra effect van een tweede langwerkende luchtwegverwijder is beperkt."
+            ]
+          },
+          {
+            label: "ICS",
+            title: "Bij 2 of meer longaanvallen per jaar",
+            drugs: [
+              { name: "Fluticason, budesonide, beclometason", dose: "ICS" }
+            ],
+            notes: [
+              "Voeg een ICS toe, maar heeft de patiënt verder weinig klachten, dan volstaat een LAMA.",
+              "Probeer ICS één jaar. Staken als het aantal longaanvallen niet duidelijk afneemt, of als er twee jaar geen longaanvallen meer zijn.",
+              "Wees terughoudend met triple-therapie (LAMA + LABA + ICS); bij voorkeur één luchtwegverwijder met ICS."
+            ]
+          }
+        ]
+      },
+      {
+        title: "Behandeling van een longaanval",
+        subtitle:
+          "Een longaanval is een periode waarin de klachten duidelijk verergeren. Onnodig antibiotica voorschrijven komt vaak voor.",
+        steps: [
+          {
+            label: "Altijd",
+            title: "Luchtwegverwijder vaker gebruiken",
+            drugs: [],
+            notes: [
+              "De kortwerkende luchtwegverwijder wordt tijdelijk vaker gebruikt."
+            ]
+          },
+          {
+            label: "Ernstig",
+            title: "Prednisolonkuur",
+            drugs: [
+              { name: "Prednisolon", dose: "1 dd 40 mg, 5 dagen" }
+            ],
+            notes: [
+              "Bij onvoldoende effect verlengen tot in totaal 10 (maximaal 14) dagen."
+            ]
+          },
+          {
+            label: "Soms",
+            title: "Antibiotica",
+            drugs: [
+              { name: "Doxycycline", dose: "eerste keus" }
+            ],
+            notes: [
+              "Alleen bij infectieverschijnselen: koorts boven 38 °C, algemeen ziek zijn, veranderd hoestpatroon of veranderd sputum.",
+              "Of bij kwetsbare patiënten met een bekende ernstige obstructie, of eerdere ernstige longaanvallen waarbij steeds antibiotica nodig waren."
+            ]
+          }
+        ]
+      }
+    ],
+
+    pharmacyPoints: [
+      {
+        type: "advice",
+        title: "Inhalatie-instructie",
+        text:
+          "De apotheek geeft inhalatie-instructie bij de eerste uitgifte en controleert periodiek of de patiënt goed inhaleert, bij voorkeur met een In-Check Dial. Streef naar één soort inhalator met dezelfde techniek."
+      },
+      {
+        type: "advice",
+        title: "Keuze van de inhalator",
+        text:
+          "Een dosisaerosol altijd met voorzetkamer gebruiken; daarvoor is minder inhalatiekracht nodig dan voor een poederinhalator. Bij poederinhalatoren verschilt de techniek: krachtig en diep (bijv. Turbuhaler, Easyhaler) of gelijkmatig en diep (bijv. Ellipta, Diskus)."
+      },
+      {
+        type: "warning",
+        title: "Bijwerkingen luchtwegverwijders",
+        text:
+          "SABA/LABA: trillende handen, hoofdpijn, nachtelijke spierkrampen en snellere hartslag. SAMA/LAMA: droge mond, urineretentie, snelle hartslag en wazig zien (accommodatiestoornissen)."
+      },
+      {
+        type: "warning",
+        title: "Niet combineren",
+        text:
+          "Combineer geen SAMA met een LAMA (bijv. ipratropium met tiotropium) en geen SABA met een LABA als vaste combinatie: ze werken via hetzelfde mechanisme."
+      },
+      {
+        type: "warning",
+        title: "Fractuurpreventie bij prednisolon",
+        text:
+          "Bij 3 maanden of langer orale corticosteroïden, gemiddeld 15 mg of meer per dag: ongeacht de leeftijd een bisfosfonaat en vitamine D (eventueel calcium). Bij 7,5 mg of meer per dag: bij mannen boven de 70 en vrouwen na de overgang."
+      },
+      {
+        type: "advice",
+        title: "Stoppen met ICS",
+        text:
+          "ICS kan in één keer worden gestopt; afbouwen mag als de patiënt dat liever wil. Leg uit dat de hoest tijdelijk kan toenemen. Controleer na 1 tot 2 maanden of het stoppen gelukt is."
+      },
+      {
+        type: "advice",
+        title: "Bètablokkers",
+        text:
+          "Bèta-1-selectieve bètablokkers (zoals metoprolol) zijn bij een juiste indicatie niet gecontra-indiceerd bij COPD, ook niet bij een ernstige obstructie."
+      },
+      {
+        type: "refer",
+        title: "Signaleren en terugkoppelen",
+        text:
+          "Let op overgebruik van kortwerkende luchtwegverwijders, ondergebruik van onderhoudsmedicatie en of de patiënt nog rookt. Bespreek dit met de patiënt en koppel terug naar de huisarts."
+      }
+    ],
+
+    questions: [
+      {
+        question:
+          "Een patiënt met COPD heeft af en toe last van benauwdheid en nog nooit een longaanval gehad. Welke behandeling past volgens het stappenplan?",
+        options: [
+          "Een SABA of SAMA zo nodig.",
+          "Een LAMA als onderhoud.",
+          "Een combinatie van LAMA en LABA.",
+          "Een ICS als onderhoud."
+        ],
+        correct: 0,
+        explanation:
+          "Bij weinig klachten en geen longaanvallen is stap 1 een kortwerkende luchtwegverwijder (SABA of SAMA) zo nodig. Er is geen voorkeur tussen SABA en SAMA."
+      },
+      {
+        question:
+          "Een man van 72 met COPD en urineretentie door prostaatvergroting gaat naar stap 2. Welke luchtwegverwijder past het beste?",
+        options: [
+          "Tiotropium (LAMA)",
+          "Formoterol (LABA)",
+          "Ipratropium (SAMA) 4 keer per dag",
+          "Glycopyrronium (LAMA)"
+        ],
+        correct: 1,
+        explanation:
+          "Een LAMA heeft een lichte voorkeur, maar kan urineretentie verergeren. Bij urineretentie, glaucoom of refluxziekte kies je een LABA."
+      },
+      {
+        question:
+          "Een patiënt gebruikt tiotropium en krijgt een recept voor ipratropium zo nodig. Wat signaleer je?",
+        options: [
+          "Niets, dit is de standaardcombinatie bij COPD.",
+          "Een SAMA combineer je niet met een LAMA, want ze werken via hetzelfde mechanisme.",
+          "Ipratropium mag alleen samen met een ICS.",
+          "Tiotropium moet dan worden verdubbeld."
+        ],
+        correct: 1,
+        explanation:
+          "Combineer geen SAMA met een LAMA en geen SABA met een LABA. Bij een LAMA past een SABA (zoals salbutamol) als zo-nodigmedicatie."
+      },
+      {
+        question:
+          "Een patiënt op LAMA-monotherapie heeft geen bijwerkingen, maar nog steeds veel klachten. Wat is volgens de standaard de beste volgende stap?",
+        options: [
+          "Overstappen op een LABA.",
+          "De LAMA-dosering verdubbelen.",
+          "Een LABA toevoegen (stap 3), na controle van inhalatietechniek en therapietrouw.",
+          "Direct starten met prednisolon."
+        ],
+        correct: 2,
+        explanation:
+          "Wisselen tussen LAMA en LABA bij onvoldoende effect geeft meestal weinig verbetering. Controleer eerst inhalatietechniek en therapietrouw en ga dan naar stap 3: LAMA + LABA."
+      },
+      {
+        question:
+          "Wanneer is er bij COPD een indicatie om een inhalatiecorticosteroïd (ICS) toe te voegen?",
+        options: [
+          "Bij elke patiënt in stap 2.",
+          "Bij 2 of meer longaanvallen per jaar.",
+          "Bij een droge mond door een LAMA.",
+          "Zodra de patiënt ouder is dan 65 jaar."
+        ],
+        correct: 1,
+        explanation:
+          "ICS is geïndiceerd bij 2 of meer longaanvallen per jaar. Heeft de patiënt verder weinig klachten, dan volstaat een LAMA."
+      },
+      {
+        question:
+          "Een patiënt gebruikt al een jaar een ICS, maar het aantal longaanvallen is niet afgenomen. Wat adviseert de standaard?",
+        options: [
+          "De ICS-dosering verhogen.",
+          "Een tweede ICS toevoegen.",
+          "De ICS staken.",
+          "De ICS altijd levenslang doorgebruiken."
+        ],
+        correct: 2,
+        explanation:
+          "Staak de ICS als het aantal longaanvallen na één jaar niet duidelijk afneemt, of als er twee jaar lang geen longaanvallen meer zijn geweest."
+      },
+      {
+        question:
+          "Wat is de standaard prednisolonkuur bij een ernstige longaanval?",
+        options: [
+          "1 dd 10 mg gedurende 3 dagen",
+          "1 dd 40 mg gedurende 5 dagen",
+          "1 dd 40 mg gedurende 30 dagen",
+          "3 dd 30 mg gedurende 14 dagen"
+        ],
+        correct: 1,
+        explanation:
+          "Prednisolon 1 dd 40 mg gedurende 5 dagen. Bij onvoldoende effect kan de kuur worden verlengd tot in totaal 10 (maximaal 14) dagen."
+      },
+      {
+        question:
+          "Een COPD-patiënt heeft een longaanval zonder koorts, voelt zich niet algemeen ziek en het sputum is niet veranderd. Is een antibioticum nodig?",
+        options: [
+          "Ja, bij elke longaanval hoort een antibioticum.",
+          "Ja, maar alleen een kuur van 1 dag.",
+          "Nee, antibiotica zijn alleen nodig bij infectieverschijnselen of bij kwetsbare patiënten.",
+          "Nee, antibiotica zijn bij COPD nooit nodig."
+        ],
+        correct: 2,
+        explanation:
+          "Antibiotica zijn alleen geïndiceerd bij infectieverschijnselen (koorts boven 38 °C, algemeen ziek, veranderd hoestpatroon of sputum), bij kwetsbare patiënten met een ernstige obstructie of bij eerdere ernstige longaanvallen waarbij steeds antibiotica nodig waren."
+      },
+      {
+        question:
+          "Een patiënt die net met tiotropium is gestart, klaagt over een droge mond. Wat is waar?",
+        options: [
+          "Dit is een bekende bijwerking van een LAMA; overstappen op een LABA kan worden overwogen.",
+          "Dit is een teken van een longaanval.",
+          "Dit komt door de ICS en is op te lossen door de mond te spoelen.",
+          "Dit is een bijwerking die alleen bij SABA's voorkomt."
+        ],
+        correct: 0,
+        explanation:
+          "Een droge mond is een bekende bijwerking van SAMA/LAMA. Bij bijwerkingen die specifiek zijn voor één groep kies je de andere groep, hier dus een LABA."
+      },
+      {
+        question:
+          "Een patiënt krijgt een dosisaerosol met salbutamol. Wat is het juiste advies?",
+        options: [
+          "Krachtig en diep inademen, zonder hulpmiddel.",
+          "Altijd gebruiken met een voorzetkamer.",
+          "Alleen gebruiken als er geen poederinhalator beschikbaar is.",
+          "Een dosisaerosol vraagt meer inhalatiekracht dan een poederinhalator."
+        ],
+        correct: 1,
+        explanation:
+          "Een dosisaerosol hoort bij COPD altijd met een voorzetkamer te worden gebruikt. Daarvoor is minder inhalatiekracht nodig dan voor een poederinhalator."
+      },
+      {
+        question:
+          "Een vrouw van 50 gebruikt al 4 maanden prednisolon, gemiddeld 20 mg per dag. Wat is juist over fractuurpreventie?",
+        options: [
+          "Pas nodig als ze ouder is dan 70.",
+          "Niet nodig, want ze is nog niet in de overgang.",
+          "Ongeacht de leeftijd: een bisfosfonaat en vitamine D (eventueel calcium).",
+          "Alleen calcium is voldoende."
+        ],
+        correct: 2,
+        explanation:
+          "Bij 3 maanden of langer gemiddeld 15 mg of meer per dag krijgt iedereen, ongeacht de leeftijd, een bisfosfonaat en vitamine D, eventueel aangevuld met calcium."
+      },
+      {
+        question:
+          "Een COPD-patiënt krijgt metoprolol voorgeschreven na een hartinfarct. Wat is juist?",
+        options: [
+          "Metoprolol is bij COPD altijd gecontra-indiceerd.",
+          "Een bèta-1-selectieve bètablokker is bij een juiste indicatie niet gecontra-indiceerd bij COPD.",
+          "Alleen toegestaan bij een lichte obstructie.",
+          "Metoprolol moet altijd samen met een ICS worden gebruikt."
+        ],
+        correct: 1,
+        explanation:
+          "Bèta-1-selectieve bètablokkers zoals metoprolol zijn bij een juiste indicatie in de gebruikelijke dosering niet gecontra-indiceerd bij COPD, ook niet bij een (zeer) ernstige obstructie."
+      },
+      {
+        question:
+          "Hoe wordt de diagnose COPD bevestigd?",
+        options: [
+          "Met een röntgenfoto van de longen.",
+          "Met spirometrie: FEV1/FVC kleiner dan 0,7 na luchtwegverwijding.",
+          "Met een allergietest.",
+          "Op basis van de klachten alleen."
+        ],
+        correct: 1,
+        explanation:
+          "COPD wordt bevestigd met spirometrie: een FEV1/FVC kleiner dan 0,7 na luchtwegverwijding wijst op een blijvende obstructie."
+      }
+    ]
   }
 
 ];
