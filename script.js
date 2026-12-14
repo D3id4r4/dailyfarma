@@ -103,7 +103,17 @@ async function loadQuestions() {
 
 
           hint:
-            question.hint
+            question.hint,
+
+
+          /*
+            Wanneer de vraag is toegevoegd.
+            Nodig om de vraag van de dag
+            stabiel te houden.
+          */
+
+          createdAt:
+            question.created_at || null
 
         })
       );
@@ -255,16 +265,42 @@ function getDailyQuestion() {
     );
 
 
+  /*
+    Alleen vragen die al bestonden
+    vóór vandaag tellen mee.
+
+    Een vraag die vandaag wordt
+    toegevoegd, verandert de vraag
+    van vandaag dus niet; hij doet
+    pas vanaf morgen mee.
+  */
+
+  const eligibleQuestions =
+    questions.filter(
+      question =>
+        !question.createdAt ||
+        new Date(
+          question.createdAt
+        ) < today
+    );
+
+
+  const pool =
+    eligibleQuestions.length > 0
+      ? eligibleQuestions
+      : questions;
+
+
   const questionIndex =
     (
       differenceInDays %
-      questions.length +
-      questions.length
+      pool.length +
+      pool.length
     ) %
-    questions.length;
+    pool.length;
 
 
-  return questions[
+  return pool[
     questionIndex
   ];
 
@@ -335,7 +371,32 @@ async function checkDailyResult() {
 
 async function loadDailyQuestion() {
 
+  /*
+    Eerst kijken of de gebruiker
+    vandaag al heeft geantwoord.
+
+    Zo ja: toon precies de vraag
+    die toen is beantwoord, ook als
+    de vragenlijst inmiddels is
+    veranderd.
+  */
+
+  const dailyResult =
+    await checkDailyResult();
+
+
+  const answeredQuestion =
+    dailyResult
+      ? questions.find(
+          question =>
+            String(question.id) ===
+            String(dailyResult.question_id)
+        )
+      : null;
+
+
   currentDailyQuestion =
+    answeredQuestion ||
     getDailyQuestion();
 
 
@@ -462,15 +523,6 @@ async function loadDailyQuestion() {
 
     }
   );
-
-
-  /*
-    Controleren of gebruiker
-    vandaag al heeft geantwoord
-  */
-
-  const dailyResult =
-    await checkDailyResult();
 
 
   if (
