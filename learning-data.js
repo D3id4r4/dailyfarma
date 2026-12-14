@@ -987,6 +987,488 @@ const LEARNING_TOPICS = [
           "De NHG gebruikt de ondergrens van normaal: een FEV1/FVC met een Z-score kleiner dan -1,64 na gestandaardiseerde luchtwegverwijding. Het vaste afkappunt van 0,7 is vervallen."
       }
     ]
+  },
+
+  {
+    id: "astma",
+    icon: "🌬️",
+    title: "Astma",
+
+    source: {
+      name: "NHG-Standaard Astma bij volwassenen (versie 5.2, juli 2025)",
+      url: "https://richtlijnen.nhg.org/standaarden/astma-bij-volwassenen"
+    },
+
+    lastChecked: "december 2026",
+
+    description:
+      "Astmacontrole, het stappenplan met ICS, LABA en ICS-formoterol, de longaanval en overmatig SABA-gebruik aan de balie.",
+
+    intro:
+      "Astma is een chronische ontstekingsziekte van de luchtwegen met aanvalsgewijze, reversibele benauwdheid. Inhalatiecorticosteroïden (ICS), al dan niet met een langwerkende luchtwegverwijder (LABA), vormen de basis van de behandeling. Bij goede astmacontrole is een kortwerkende luchtwegverwijder (SABA) vrijwel niet nodig: gebruik vaker dan 2 keer per week is een teken van onvoldoende astmacontrole. Deze samenvatting gaat over volwassenen.",
+
+    keyPoints: [
+      {
+        icon: "🔎",
+        title: "Diagnose",
+        items: [
+          "Aanvalsgewijze benauwdheid, piepen of hoesten.",
+          "Plus spirometrie: de FEV1 stijgt na een luchtwegverwijder met 12% én 200 ml, of verschilt zoveel tussen 2 metingen.",
+          "Een normale longfunctie sluit astma niet uit; bij twijfel volgt een histamine- of metacholineprovocatietest.",
+          "Start geen onderhoudsmedicatie voordat de diagnose voldoende zeker is."
+        ]
+      },
+      {
+        icon: "📋",
+        title: "Astmacontrole",
+        items: [
+          "Goed of onvoldoende, gemeten met een vragenlijst: ACQ6 (afwijkend vanaf 0,75) of ACT (afwijkend onder 20).",
+          "Bij onvoldoende controle eerst de TIP nagaan: Therapietrouw, Inhalatietechniek en Prikkels vermijden.",
+          "Daarna in overleg een stap omhoog in het stappenplan.",
+          "Bij 3 maanden goede controle: afbouwen naar de laagste effectieve dosis ICS."
+        ]
+      },
+      {
+        icon: "⚡",
+        title: "Uitlokkers",
+        items: [
+          "Allergisch: vooral huisstofmijt en huisdieren, ook pollen en schimmels.",
+          "Niet-allergisch: virale infecties, (tabaks)rook en e-sigaretten, fijnstof, kou, inspanning en stress.",
+          "Geneesmiddelen: acetylsalicylzuur, NSAID's en (niet-selectieve) orale bètablokkers.",
+          "Roken vermindert ook de werking van ICS."
+        ]
+      },
+      {
+        icon: "🌿",
+        title: "Zonder medicijnen",
+        items: [
+          "Niet roken en een rookvrije omgeving; ook meeroken en e-sigaretten krachtig afraden.",
+          "Dagelijks minstens een half uur matig intensief bewegen; bij sport een goede warming-up.",
+          "Afvallen bij overgewicht.",
+          "Behandel een allergische rinitis: dat helpt de astmacontrole."
+        ]
+      }
+    ],
+
+    treatmentPlans: [
+      {
+        title: "Stappenplan onderhoudsbehandeling",
+        subtitle:
+          "Controleer in de instelfase elke 2 tot 6 weken. Ga bij onvoldoende astmacontrole eerst de TIP na en daarna in overleg naar een volgende stap. Doseringen in microgram.",
+        steps: [
+          {
+            label: "Stap 1",
+            title: "Alleen zo nodig (optioneel)",
+            drugs: [
+              { name: "Salbutamol aerosol", dose: "100-400 microg zo nodig, max. 800 microg per dag" },
+              { name: "Of ICS-formoterol", dose: "lage dosis zo nodig" }
+            ],
+            notes: [
+              "Een SABA alleen volstaat alleen bij zeer weinig klachten: minder dan 2 keer per week overdag.",
+              "In andere gevallen stap 1 overslaan en meteen naar stap 2."
+            ]
+          },
+          {
+            label: "Stap 2",
+            title: "Lage dosis ICS",
+            drugs: [
+              { name: "Beclometason aerosol", dose: "2 dd 200 (extrafijn 2 dd 100)" },
+              { name: "Budesonide", dose: "2 dd 200" },
+              { name: "Fluticasonpropionaat", dose: "aerosol 2 dd 125, poeder 2 dd 100" },
+              { name: "Ciclesonide aerosol", dose: "1 dd 80" }
+            ],
+            notes: [
+              "Gelijkwaardig alternatief: alleen zo nodig budesonide-formoterol of beclometason-formoterol in een lage dosis.",
+              "ICS minstens 3 maanden gebruiken; bij een duidelijke diagnose niet stoppen, tenzij de klachten alleen seizoensgebonden zijn.",
+              "Lokale bijwerkingen: heesheid en schimmelinfectie in de mond (spruw). Mond spoelen na gebruik."
+            ]
+          },
+          {
+            label: "Stap 3",
+            title: "Lage dosis ICS + LABA",
+            drugs: [
+              { name: "Beclometason/formoterol", dose: "2 dd 100/6" },
+              { name: "Budesonide/formoterol poeder", dose: "2 dd 200/6" },
+              { name: "Fluticason/salmeterol", dose: "aerosol 2 dd 2 x 50/25, poeder 2 dd 100/50" }
+            ],
+            notes: [
+              "Een LABA altijd combineren met een ICS: een LABA zonder ICS geeft meer ernstige longaanvallen, opnames en sterfte.",
+              "Alternatief: een intermediaire dosis ICS zonder LABA.",
+              "Bij bijwerkingen van een LABA (hartkloppingen, trillen) kan tiotropium een alternatief zijn.",
+              "Bij onvoldoende controle kan montelukast 1 dd 10 mg worden toegevoegd; evalueer na 2 maanden."
+            ]
+          },
+          {
+            label: "Stap 4",
+            title: "Intermediaire tot hogere dosis ICS + LABA",
+            drugs: [
+              { name: "Beclometason/formoterol", dose: "2 dd 2 x 100/6" },
+              { name: "Budesonide/formoterol poeder", dose: "2 dd 2 x 200/6" },
+              { name: "Fluticason/salmeterol", dose: "aerosol 2 dd 2 x 125/25, poeder 2 dd 250/50" }
+            ],
+            notes: [
+              "Een hogere dosis is meestal tijdelijk; het risico op systemische bijwerkingen (zoals blauwe plekken) neemt toe.",
+              "Alternatief: een hogere dosis ICS zonder LABA.",
+              "Bij blijvend onvoldoende controle: tiotropium en/of montelukast toevoegen, of verwijzen."
+            ]
+          },
+          {
+            label: "Stap 5",
+            title: "Longarts",
+            drugs: [],
+            notes: [
+              "Verwijzen als na 3 tot 6 maanden geen goede astmacontrole is bereikt.",
+              "In de tweede lijn zijn onder andere biologicals en immunotherapie mogelijk."
+            ]
+          },
+          {
+            label: "Zo nodig",
+            title: "Bij klachten, bij elke stap",
+            drugs: [
+              { name: "SABA", dose: "zoals salbutamol aerosol 100 microg per puf" },
+              { name: "Of ICS-formoterol", dose: "extra inhalatie, max. 8 inhalaties per dag" }
+            ],
+            notes: [
+              "Extra ICS-formoterol alleen bij budesonide-formoterol of beclometason-formoterol als onderhoud.",
+              "Bij een ICS met een andere LABA (zoals salmeterol) een SABA voor zo nodig.",
+              "Bij inspanningsklachten 10 tot 15 minuten vóór de inspanning gebruiken.",
+              "Zo nodig-medicatie vaker dan 2 keer per week wijst op onvoldoende astmacontrole."
+            ]
+          }
+        ]
+      },
+      {
+        title: "Longaanval",
+        subtitle:
+          "Een toename van benauwdheid, hoesten of piepen met een slechtere longfunctie, meestal door een virusinfectie of door het niet (goed) gebruiken van ICS.",
+        steps: [
+          {
+            label: "Ernstig",
+            title: "Herkennen",
+            drugs: [],
+            notes: [
+              "Ernstig bij één of meer van: benauwd in rust, geen hele zin kunnen uitspreken, niet plat kunnen liggen.",
+              "Snelle ademhaling of gebruik van hulpademhalingsspieren.",
+              "Hartslag boven 100 per minuut, of een zuurstofsaturatie onder 94%.",
+              "Cyanose, sufheid of uitputting: direct een ambulance (A0/A1)."
+            ]
+          },
+          {
+            label: "Ernstig",
+            title: "Behandelen",
+            drugs: [
+              { name: "Salbutamol aerosol", dose: "1 puf van 100 microg in de voorzetkamer, 5x inademen; 4-10 keer herhalen" },
+              { name: "Ipratropium aerosol", dose: "1 puf van 20 microg in de voorzetkamer, 5x inademen; 2-4 keer herhalen" },
+              { name: "Prednisolon", dose: "1 dd 40 mg, 5 dagen (tot max. 14 dagen)" }
+            ],
+            notes: [
+              "Ipratropium pas bij onvoldoende verbetering op salbutamol.",
+              "Prednisolon bij verbetering; luchtwegverwijders de komende 24 uur ophogen.",
+              "Verwijzen bij geen verbetering, onvoldoende zorg thuis, ernstige comorbiditeit of eerdere opnames bij longaanvallen."
+            ]
+          },
+          {
+            label: "Minder ernstig",
+            title: "Behandelen",
+            drugs: [
+              { name: "SABA", dose: "starten of ophogen, zo nodig tot de maximale dagdosis" },
+              { name: "ICS of ICS/LABA", dose: "starten of ophogen tot de maximale dosis, 5 tot max. 14 dagen" }
+            ],
+            notes: [
+              "Een SABA kan tijdelijk naast een LABA/ICS worden gebruikt.",
+              "Overweeg, afhankelijk van eerdere ervaringen, een kuur prednisolon 1 dd 40 mg gedurende 5 dagen.",
+              "Altijd een controleafspraak maken."
+            ]
+          },
+          {
+            label: "Nazorg",
+            title: "Na de longaanval",
+            drugs: [],
+            notes: [
+              "Klachten evalueren; zo nodig alsnog prednison starten of verlengen tot max. 14 dagen.",
+              "TIP bespreken: therapietrouw, inhalatietechniek en prikkels.",
+              "Zo nodig het onderhoud bijstellen volgens het stappenplan."
+            ]
+          }
+        ]
+      }
+    ],
+
+    pharmacyPoints: [
+      {
+        type: "warning",
+        title: "Overmatig SABA-gebruik",
+        text:
+          "SABA vaker dan 2 keer per week wijst op onvoldoende astmacontrole en geeft risico op ernstige longaanvallen, ziekenhuisopname en sterfte. Let op frequente herhaalrecepten en meld dit aan de huisarts. Bij (risico op) overmatig gebruik is een dosisaerosol met 200 inhalaties erg royaal."
+      },
+      {
+        type: "warning",
+        title: "LABA nooit zonder ICS",
+        text:
+          "Een LABA zonder ICS geeft meer ernstige longaanvallen, ziekenhuisopnames en sterfte. Wees terughoudend met een los ICS naast een los LABA: het ICS wordt dan makkelijk vergeten. Een combinatiepreparaat voorkomt dat."
+      },
+      {
+        type: "advice",
+        title: "Inhalatie-instructie",
+        text:
+          "Geef bij elke nieuwe inhalator instructie en verwijs naar inhalatorgebruik.nl. Een aerosol altijd met voorzetkamer gebruiken. Na een ICS de mond spoelen. Vraag de patiënt de inhalatoren mee te nemen naar controles, zodat de techniek kan worden gecontroleerd."
+      },
+      {
+        type: "advice",
+        title: "Heesheid door ICS",
+        text:
+          "Niet meteen een ander ICS kiezen. Eerst: inhaleren vóór het eten en daarna de mond spoelen, en overwegen een aerosol te gebruiken in plaats van een poederinhalator. Pas als dat niet helpt een ander soort ICS."
+      },
+      {
+        type: "warning",
+        title: "Geneesmiddelen die astma kunnen verergeren",
+        text:
+          "Acetylsalicylzuur, NSAID's en (niet-selectieve) orale bètablokkers kunnen astmaklachten uitlokken. Een bèta-1-selectieve bètablokker (zoals metoprolol) is géén contra-indicatie bij astma."
+      },
+      {
+        type: "advice",
+        title: "Zwangerschap en borstvoeding",
+        text:
+          "Goede astmacontrole is veiliger dan stoppen met medicatie. Salbutamol, terbutaline, salmeterol, formoterol, fluticason, beclometason en budesonide (ook als combinatie) kunnen gewoon worden gebruikt. Over montelukast en tiotropium is minder bekend: bij voorkeur omzetten. Een longaanval behandel je in de zwangerschap hetzelfde."
+      },
+      {
+        type: "advice",
+        title: "Sport en inspanning",
+        text:
+          "Zo nodig-medicatie 10 tot 15 minuten vóór de inspanning. Geen SABA 'op proef' bij sportklachten zonder diagnose, en geen (herhaal)recept voor sporters die er hun prestaties mee willen verbeteren."
+      },
+      {
+        type: "advice",
+        title: "Griepvaccinatie",
+        text:
+          "Jaarlijkse griepvaccinatie wordt aanbevolen voor mensen met astma die onderhoudsbehandeling met ICS gebruiken."
+      },
+      {
+        type: "refer",
+        title: "Doorverwijzen naar de huisarts",
+        text:
+          "Bij benauwdheid in rust, niet uit kunnen spreken, sufheid of blauwe lippen: direct (spoed). Daarnaast bij overmatig SABA-gebruik (vaker dan 2 keer per week) of andere tekenen van onvoldoende astmacontrole."
+      }
+    ],
+
+    questions: [
+      {
+        question:
+          "Een patiënt met astma haalt elke maand een nieuwe salbutamol-inhalator en gebruikt hem bijna dagelijks. Wat betekent dit?",
+        options: [
+          "Niets bijzonders, salbutamol mag zo vaak als nodig.",
+          "Het wijst op onvoldoende astmacontrole: gebruik vaker dan 2 keer per week is een signaal.",
+          "Het betekent dat het ICS gestopt kan worden.",
+          "Het is alleen een probleem als hij ook een LABA gebruikt."
+        ],
+        correct: 1,
+        explanation:
+          "Bij goede astmacontrole is een SABA vrijwel niet nodig. Gebruik vaker dan 2 keer per week wijst op onvoldoende controle en geeft risico op ernstige longaanvallen. Bespreek dit en verwijs naar de huisarts."
+      },
+      {
+        question:
+          "Waarom mag een LABA bij astma nooit zonder ICS worden gebruikt?",
+        options: [
+          "Omdat een LABA dan niet wordt vergoed.",
+          "Omdat een LABA zonder ICS meer ernstige longaanvallen, ziekenhuisopnames en sterfte geeft.",
+          "Omdat een LABA anders te snel werkt.",
+          "Omdat een LABA de bijwerkingen van een SABA versterkt."
+        ],
+        correct: 1,
+        explanation:
+          "Een LABA alleen maskeert de ontsteking. In combinatie met een ICS is het risico niet verhoogd. Daarom altijd combineren, bij voorkeur in één inhalator."
+      },
+      {
+        question:
+          "Welk middel mag volgens de standaard als 'zo nodig' extra worden gebruikt naast dezelfde onderhoudsinhalator?",
+        options: [
+          "Fluticason/salmeterol",
+          "Budesonide/formoterol",
+          "Fluticason/vilanterol",
+          "Tiotropium"
+        ],
+        correct: 1,
+        explanation:
+          "Alleen formoterol-budesonide en formoterol-beclometason zijn geregistreerd voor 'zo nodig'-gebruik naast onderhoud. Formoterol werkt snel, en alleen deze combinaties zijn voor 'zo nodig'-gebruik onderzocht."
+      },
+      {
+        question:
+          "Een patiënt gebruikt fluticason/salmeterol als onderhoud en heeft af en toe toch klachten. Wat gebruikt hij zo nodig?",
+        options: [
+          "Een extra inhalatie fluticason/salmeterol.",
+          "Een SABA, zoals salbutamol.",
+          "Montelukast.",
+          "Prednisolon."
+        ],
+        correct: 1,
+        explanation:
+          "Bij een ICS met een andere LABA dan formoterol adviseert de standaard een SABA voor 'zo nodig'. Extra inhalaties zijn alleen onderzocht met budesonide-formoterol en beclometason-formoterol."
+      },
+      {
+        question:
+          "Hoeveel inhalaties ICS-formoterol (lage dosering) mag iemand maximaal per dag gebruiken, onderhoud en 'zo nodig' samen?",
+        options: ["4", "6", "8", "12"],
+        correct: 2,
+        explanation:
+          "Bij gebruik van ICS-formoterol kan zo nodig een extra inhalatie van de lage dosering worden genomen, tot maximaal 8 inhalaties per dag."
+      },
+      {
+        question:
+          "Een patiënt wordt hees van zijn ICS. Wat is de eerste stap?",
+        options: [
+          "Meteen overstappen op een ander ICS.",
+          "Stoppen met het ICS.",
+          "Inhaleren vóór het eten, de mond spoelen en eventueel een aerosol in plaats van een poederinhalator.",
+          "Een LABA toevoegen."
+        ],
+        correct: 2,
+        explanation:
+          "Stap niet meteen over op een ander ICS. Eerst inhaleren vóór het eten en de mond spoelen, en eventueel wisselen van toedieningsvorm. Pas daarna een ander ICS."
+      },
+      {
+        question:
+          "Wat is juist over montelukast bij astma?",
+        options: [
+          "Het is een volwaardig alternatief voor ICS.",
+          "Het wordt alleen als toevoeging gegeven; evalueer na 2 maanden en stop bij geen verbetering.",
+          "Het is de eerste stap van het stappenplan.",
+          "Het vervangt een SABA bij acute klachten."
+        ],
+        correct: 1,
+        explanation:
+          "Montelukast 1 dd 10 mg is alleen een toevoeging, geen alternatief voor ICS. Evalueer na 2 maanden en stop bij geen verbetering of bijwerkingen."
+      },
+      {
+        question:
+          "Een patiënt met astma krijgt van de cardioloog metoprolol. Wat is juist?",
+        options: [
+          "Metoprolol is bij astma altijd gecontra-indiceerd.",
+          "Een bèta-1-selectieve bètablokker zoals metoprolol is geen contra-indicatie bij astma.",
+          "Metoprolol mag alleen samen met prednisolon.",
+          "Het ICS moet dan worden gestopt."
+        ],
+        correct: 1,
+        explanation:
+          "Astma is geen contra-indicatie voor bèta-1-selectieve bètablokkers. Niet-selectieve bètablokkers (zoals propranolol) kunnen astma wel verergeren. Bij onvoldoende controle de indicatie heroverwegen."
+      },
+      {
+        question:
+          "Een zwangere vrouw met astma wil uit voorzorg stoppen met haar budesonide/formoterol. Wat adviseer je?",
+        options: [
+          "Stoppen is verstandig in het eerste trimester.",
+          "Doorgebruiken: goede astmacontrole is veiliger dan stoppen, en deze middelen kunnen in de zwangerschap.",
+          "Overstappen op montelukast.",
+          "Alleen nog salbutamol gebruiken."
+        ],
+        correct: 1,
+        explanation:
+          "Goede astmacontrole geeft minder complicaties dan longaanvallen door stoppen. Budesonide, formoterol en hun combinaties kunnen gewoon worden gebruikt. Over montelukast is juist minder bekend."
+      },
+      {
+        question:
+          "Welke bevinding past bij een ernstige longaanval astma?",
+        options: [
+          "Hartslag 80 per minuut.",
+          "Saturatie 97%.",
+          "Moeite met het uitspreken van een hele zin.",
+          "Snelle verbetering na salbutamol."
+        ],
+        correct: 2,
+        explanation:
+          "Een longaanval is ernstig bij benauwdheid in rust of moeite met een hele zin, een hoge ademfrequentie of hulpademhalingsspieren, een hartslag boven 100 of een saturatie onder 94%."
+      },
+      {
+        question:
+          "Welke prednisolonkuur hoort bij een longaanval astma bij een volwassene?",
+        options: [
+          "1 dd 10 mg gedurende 3 dagen",
+          "1 dd 40 mg gedurende 5 dagen (zo nodig tot max. 14 dagen)",
+          "1 dd 30 mg gedurende 6 weken",
+          "1 dd 60 mg gedurende 1 dag"
+        ],
+        correct: 1,
+        explanation:
+          "Prednisolon 1 dd 40 mg (8 tabletten van 5 mg) gedurende 5 dagen, afhankelijk van de controle te verlengen tot maximaal 14 dagen."
+      },
+      {
+        question:
+          "Een patiënt met astma krijgt benauwdheid bij het hardlopen. Wanneer gebruikt hij zijn salbutamol het beste?",
+        options: [
+          "Na afloop van de training.",
+          "10 tot 15 minuten vóór de inspanning.",
+          "Pas als hij heel benauwd is.",
+          "Elke ochtend, ook op rustdagen."
+        ],
+        correct: 1,
+        explanation:
+          "Bij verwachte inspanningsklachten de zo nodig-medicatie 10 tot 15 minuten vooraf gebruiken. Een SABA beschermt ongeveer 2 uur. Is dat vaker dan 2 keer per week nodig, dan is de astma onvoldoende onder controle."
+      },
+      {
+        question:
+          "Wanneer is een SABA alleen ('stap 1') voldoende?",
+        options: [
+          "Bij klachten minder dan 2 keer per week overdag.",
+          "Bij dagelijkse klachten.",
+          "Bij nachtelijke klachten.",
+          "Bij iedereen met een nieuwe diagnose astma."
+        ],
+        correct: 0,
+        explanation:
+          "Alleen bij zeer weinig klachten (minder dan 2 keer per week overdag) volstaat een SABA. Anders sla je stap 1 over en start je met een ICS of met ICS-formoterol zo nodig."
+      },
+      {
+        question:
+          "Wat is juist over tiotropium bij astma?",
+        options: [
+          "Het is een alternatief voor ICS.",
+          "Het kan een alternatief zijn voor een LABA bij bijwerkingen, maar is geen alternatief voor ICS.",
+          "Het is de eerste keus bij een longaanval.",
+          "Het wordt altijd in stap 2 gestart."
+        ],
+        correct: 1,
+        explanation:
+          "Tiotropium kan een LABA vervangen bij hartkloppingen of trillen, of in stap 4 worden toegevoegd. Het is nooit een alternatief voor ICS. Een veelvoorkomende bijwerking is een droge mond."
+      },
+      {
+        question:
+          "Een patiënt heeft al 3 maanden goede astmacontrole op een intermediaire dosis ICS/LABA. Wat is de volgende stap?",
+        options: [
+          "Alles in één keer stoppen.",
+          "Overwegen af te bouwen naar de laagste effectieve dosis ICS.",
+          "De dosis verhogen om longaanvallen te voorkomen.",
+          "Overstappen op alleen een LABA."
+        ],
+        correct: 1,
+        explanation:
+          "Bij 3 maanden goede controle overweeg je af te bouwen naar de laagste effectieve dosis ICS, al dan niet met LABA. Bij verslechtering terug naar de vorige dosis."
+      },
+      {
+        question:
+          "Een astmapatiënt vraagt aan de balie om ibuprofen voor zijn rugpijn. Waar let je op?",
+        options: [
+          "Nergens op, ibuprofen en astma gaan goed samen.",
+          "NSAID's (en acetylsalicylzuur) kunnen astmaklachten uitlokken; vraag naar eerdere reacties.",
+          "Ibuprofen mag alleen samen met een SABA.",
+          "Ibuprofen verbetert de werking van ICS."
+        ],
+        correct: 1,
+        explanation:
+          "Acetylsalicylzuur en NSAID's staan in de standaard als mogelijke uitlokkers van astmaklachten. Vraag na of de patiënt eerder klachten kreeg van een pijnstiller."
+      },
+      {
+        question:
+          "Wat moet een patiënt doen bij het gebruik van een dosisaerosol (puffer) met een ICS?",
+        options: [
+          "Direct uit de puffer inhaleren, zonder hulpmiddel.",
+          "Een voorzetkamer gebruiken en na gebruik de mond spoelen.",
+          "De puffer alleen gebruiken bij benauwdheid.",
+          "Na gebruik 1 uur niet eten."
+        ],
+        correct: 1,
+        explanation:
+          "Een aerosol moet met een voorzetkamer worden gebruikt. Na een ICS de mond spoelen om heesheid en spruw te helpen voorkomen."
+      }
+    ]
   }
 
 ];
