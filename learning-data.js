@@ -415,7 +415,7 @@ const LEARNING_TOPICS = [
     title: "COPD",
 
     source: {
-      name: "NHG-Standaard COPD",
+      name: "NHG-Standaard COPD (versie 5.2, juli 2025)",
       url: "https://richtlijnen.nhg.org/standaarden/copd"
     },
 
@@ -432,9 +432,10 @@ const LEARNING_TOPICS = [
         icon: "🔎",
         title: "Kenmerken en diagnose",
         items: [
-          "Meestal ouder dan 40 jaar, vaak (ex-)roker.",
+          "Meestal ouder dan 40 jaar en meer dan 10 jaar gerookt. Onder de 50 jaar is COPD zeldzaam: reden voor verwijzing.",
           "Klachten: benauwdheid, hoesten en slijm opgeven.",
-          "Diagnose met spirometrie: FEV1/FVC kleiner dan 0,7 na luchtwegverwijding.",
+          "Diagnose met spirometrie na luchtwegverwijding (4 x 100 µg salbutamol via voorzetkamer): FEV1/FVC onder de ondergrens van normaal (Z-score kleiner dan -1,64).",
+          "Het vaste afkappunt FEV1/FVC kleiner dan 0,7 is vervallen.",
           "De longfunctie blijft verminderd, ook bij optimale behandeling."
         ]
       },
@@ -453,7 +454,7 @@ const LEARNING_TOPICS = [
         items: [
           "Roken is verreweg de belangrijkste oorzaak.",
           "10 tot 15% van de rokers krijgt COPD, bij zware rokers bijna 50%.",
-          "Ook: fijnstof, alfa-1-antitrypsinedeficiëntie en chronisch inademen van kleine deeltjes (bijv. drugs)."
+          "Ook: fijnstof, alfa-1-antitrypsinedeficiëntie, waterpijp of drugs roken en een laag geboortegewicht."
         ]
       },
       {
@@ -472,7 +473,17 @@ const LEARNING_TOPICS = [
         items: [
           "Stoppen met roken is de belangrijkste behandeling.",
           "Voldoende bewegen en letten op voeding en gewicht.",
-          "Zelfmanagement met een individueel zorgplan: weten wat te doen als klachten erger worden."
+          "Zelfmanagement met een individueel zorgplan en een longaanval-actieplan: weten wat te doen als klachten erger worden.",
+          "Jaarlijks griepvaccinatie, en pneumokokkenvaccinatie volgens het vaccinatieprogramma (60 jaar en ouder)."
+        ]
+      },
+      {
+        icon: "🚫",
+        title: "Niet in de eerste lijn",
+        items: [
+          "Onderhoudsbehandeling met orale corticosteroïden of antibiotica.",
+          "Azitromycine, roflumilast, theofylline en acetylcysteïne.",
+          "Zuurstof thuis: alleen op indicatie van de longarts."
         ]
       }
     ],
@@ -487,12 +498,14 @@ const LEARNING_TOPICS = [
             label: "Stap 1",
             title: "Kortwerkend, zo nodig",
             drugs: [
-              { name: "Salbutamol, terbutaline", dose: "SABA" },
-              { name: "Ipratropium", dose: "SAMA" }
+              { name: "Salbutamol (SABA)", dose: "1-4 dd 100-200 µg (aerosol) of 100-400 µg (poeder)" },
+              { name: "Terbutaline (SABA)", dose: "1-4 dd 250-500 µg" },
+              { name: "Ipratropium (SAMA)", dose: "1-4 dd 40 µg" }
             ],
             notes: [
               "Voor weinig klachten en geen longaanvallen.",
               "Geen voorkeur voor SABA of SAMA.",
+              "Bij benauwdheid bij inspanning kan de kortwerkende luchtwegverwijder vooraf worden gebruikt.",
               "Kortwerkend als onderhoud (4x per dag) wordt niet aanbevolen: ga dan naar stap 2."
             ]
           },
@@ -500,8 +513,14 @@ const LEARNING_TOPICS = [
             label: "Stap 2",
             title: "Eén langwerkende luchtwegverwijder",
             drugs: [
-              { name: "Tiotropium, glycopyrronium, umeclidinium, aclidinium", dose: "LAMA" },
-              { name: "Formoterol, salmeterol, indacaterol, olodaterol", dose: "LABA" }
+              { name: "Tiotropium (LAMA)", dose: "1 dd 18 of 10 µg (poeder) of 5 µg (Respimat)" },
+              { name: "Glycopyrronium (LAMA)", dose: "1 dd 44 µg" },
+              { name: "Umeclidinium (LAMA)", dose: "1 dd 55 µg" },
+              { name: "Aclidinium (LAMA)", dose: "2 dd 322 µg" },
+              { name: "Formoterol (LABA)", dose: "1-2 dd 12 µg" },
+              { name: "Salmeterol (LABA)", dose: "2 dd 50 µg" },
+              { name: "Indacaterol (LABA)", dose: "1 dd 150-300 µg" },
+              { name: "Olodaterol (LABA)", dose: "1 dd 5 µg" }
             ],
             notes: [
               "LAMA heeft een lichte voorkeur: beschermt mogelijk iets beter tegen longaanvallen.",
@@ -517,17 +536,23 @@ const LEARNING_TOPICS = [
             ],
             notes: [
               "Bij aanhoudende klachten ondanks één langwerkende luchtwegverwijder.",
-              "Het extra effect van een tweede langwerkende luchtwegverwijder is beperkt."
+              "Het extra effect van een tweede langwerkende luchtwegverwijder is beperkt.",
+              "Start eerst met losse middelen; ga pas daarna over op een combinatiepreparaat.",
+              "Weinig verbetering? Overweeg verwijzing naar de longarts.",
+              "Luchtwegverwijders verlichten klachten, maar remmen de achteruitgang van de longfunctie niet."
             ]
           },
           {
             label: "ICS",
-            title: "Bij 2 of meer longaanvallen per jaar",
+            title: "Bij frequente longaanvallen",
             drugs: [
-              { name: "Fluticason, budesonide, beclometason", dose: "ICS" }
+              { name: "Fluticasonpropionaat", dose: "2 dd 500 µg (geregistreerd voor COPD)" },
+              { name: "Budesonide", dose: "2 dd 400 µg (off-label)" },
+              { name: "Beclometason", dose: "2 dd 500 µg aerosol, 2 dd 200 µg extra fijn, 2 dd 400 µg poeder (off-label)" }
             ],
             notes: [
-              "Voeg een ICS toe, maar heeft de patiënt verder weinig klachten, dan volstaat een LAMA.",
+              "Overweeg ICS bij 2 of meer prednisolon- of antibioticakuren, of 1 ziekenhuisopname per jaar, ondanks langwerkende luchtwegverwijder(s).",
+              "Heeft de patiënt verder weinig klachten, dan volstaat een LAMA als luchtwegverwijder.",
               "Probeer ICS één jaar. Staken als het aantal longaanvallen niet duidelijk afneemt, of als er twee jaar geen longaanvallen meer zijn.",
               "Wees terughoudend met triple-therapie (LAMA + LABA + ICS); bij voorkeur één luchtwegverwijder met ICS."
             ]
@@ -537,35 +562,47 @@ const LEARNING_TOPICS = [
       {
         title: "Behandeling van een longaanval",
         subtitle:
-          "Een longaanval is een periode waarin de klachten duidelijk verergeren. Onnodig antibiotica voorschrijven komt vaak voor.",
+          "Een longaanval is een verergering van benauwdheid en/of hoesten binnen 1 of enkele dagen, groter dan de normale wisselingen. Onnodig antibiotica voorschrijven komt vaak voor.",
         steps: [
           {
             label: "Altijd",
-            title: "Luchtwegverwijder vaker gebruiken",
+            title: "Luchtwegverwijder ophogen",
             drugs: [],
             notes: [
-              "De kortwerkende luchtwegverwijder wordt tijdelijk vaker gebruikt."
+              "Verhoog de dosis van de luchtwegverwijder de eerste 24 uur (bijv. dubbele dosis) en/of pas de toedieningsvorm aan.",
+              "Overweeg een dosisaerosol met voorzetkamer in plaats van een poederinhalator."
             ]
           },
           {
             label: "Ernstig",
             title: "Prednisolonkuur",
             drugs: [
-              { name: "Prednisolon", dose: "1 dd 40 mg, 5 dagen" }
+              { name: "Prednisolon", dose: "1 dd 40 mg (8 tabletten van 5 mg), 5 dagen" }
             ],
             notes: [
-              "Bij onvoldoende effect verlengen tot in totaal 10 (maximaal 14) dagen."
+              "Ernstig bij één of meer van: benauwd in rust of kan geen zin afmaken of niet plat liggen, verhoogde ademarbeid, pols boven 100/min, saturatie onder 92%.",
+              "Bij een minder ernstige longaanval hangt prednisolon af van de mate van benauwdheid.",
+              "Bij onvoldoende effect kan de kuur worden verlengd, tot maximaal 14 dagen."
             ]
           },
           {
             label: "Soms",
             title: "Antibiotica",
             drugs: [
-              { name: "Doxycycline", dose: "eerste keus" }
+              { name: "Keuze middel", dose: "volgens NHG-Standaard Acuut hoesten, kuur van 7-10 dagen" }
             ],
             notes: [
               "Alleen bij infectieverschijnselen: koorts boven 38 °C, algemeen ziek zijn, veranderd hoestpatroon of veranderd sputum.",
               "Of bij kwetsbare patiënten met een bekende ernstige obstructie, of eerdere ernstige longaanvallen waarbij steeds antibiotica nodig waren."
+            ]
+          },
+          {
+            label: "Verwijzen",
+            title: "Naar de longarts of ambulance",
+            drugs: [],
+            notes: [
+              "Instabiel (ABCDE): direct ambulance.",
+              "Verwijs bij: geen verbetering na inhalaties, onvoldoende zorg thuis, ernstige comorbiditeit, leeftijd 65 jaar of ouder, sterk verhoogde ademfrequentie of een eerdere opname door een longaanval."
             ]
           }
         ]
@@ -583,7 +620,7 @@ const LEARNING_TOPICS = [
         type: "advice",
         title: "Keuze van de inhalator",
         text:
-          "Een dosisaerosol altijd met voorzetkamer gebruiken; daarvoor is minder inhalatiekracht nodig dan voor een poederinhalator. Bij poederinhalatoren verschilt de techniek: krachtig en diep (bijv. Turbuhaler, Easyhaler) of gelijkmatig en diep (bijv. Ellipta, Diskus)."
+          "Een dosisaerosol altijd met voorzetkamer gebruiken; daarvoor is minder inhalatiekracht nodig dan voor een poederinhalator. Bij poederinhalatoren verschilt de techniek: krachtig en diep (bijv. Turbuhaler, Easyhaler) of gelijkmatig en diep (bijv. Ellipta, Diskus). Instructiefilmpjes staan op inhalatorgebruik.nl."
       },
       {
         type: "warning",
@@ -601,13 +638,25 @@ const LEARNING_TOPICS = [
         type: "warning",
         title: "Fractuurpreventie bij prednisolon",
         text:
-          "Bij 3 maanden of langer orale corticosteroïden, gemiddeld 15 mg of meer per dag: ongeacht de leeftijd een bisfosfonaat en vitamine D (eventueel calcium). Bij 7,5 mg of meer per dag: bij mannen boven de 70 en vrouwen na de overgang."
+          "Bij 3 maanden of langer orale corticosteroïden, gemiddeld 15 mg of meer per dag: ongeacht de leeftijd een bisfosfonaat en vitamine D (eventueel calcium). Bij 7,5 mg of meer per dag: bij mannen boven de 70 en vrouwen na de overgang. ICS alleen is geen indicatie voor fractuurpreventie."
+      },
+      {
+        type: "warning",
+        title: "Maagbescherming",
+        text:
+          "Bij langdurig of vaak gebruik van orale corticosteroïden: ga na of maagbescherming nodig is. ICS verhoogt het risico op een maagbloeding niet."
+      },
+      {
+        type: "advice",
+        title: "Tips bij ICS",
+        text:
+          "Om heesheid en een schimmelinfectie in de mond te voorkomen: inhaleer de ICS vóór het eten en spoel daarna de mond."
       },
       {
         type: "advice",
         title: "Stoppen met ICS",
         text:
-          "ICS kan in één keer worden gestopt; afbouwen mag als de patiënt dat liever wil. Leg uit dat de hoest tijdelijk kan toenemen. Controleer na 1 tot 2 maanden of het stoppen gelukt is."
+          "ICS kan in één keer worden gestopt; afbouwen is niet nodig. Leg uit dat de hoest tijdelijk kan toenemen. Controleer na 1 tot 2 maanden of het stoppen gelukt is."
       },
       {
         type: "advice",
@@ -681,13 +730,13 @@ const LEARNING_TOPICS = [
           "Wanneer is er bij COPD een indicatie om een inhalatiecorticosteroïd (ICS) toe te voegen?",
         options: [
           "Bij elke patiënt in stap 2.",
-          "Bij 2 of meer longaanvallen per jaar.",
+          "Bij 2 of meer prednisolon- of antibioticakuren, of 1 ziekenhuisopname per jaar, ondanks langwerkende luchtwegverwijders.",
           "Bij een droge mond door een LAMA.",
           "Zodra de patiënt ouder is dan 65 jaar."
         ],
         correct: 1,
         explanation:
-          "ICS is geïndiceerd bij 2 of meer longaanvallen per jaar. Heeft de patiënt verder weinig klachten, dan volstaat een LAMA."
+          "Overweeg een ICS bij 2 of meer prednisolon- of antibioticakuren, of 1 ziekenhuisopname per jaar, ondanks langwerkende luchtwegverwijder(s). Probeer het dan één jaar."
       },
       {
         question:
@@ -713,7 +762,33 @@ const LEARNING_TOPICS = [
         ],
         correct: 1,
         explanation:
-          "Prednisolon 1 dd 40 mg gedurende 5 dagen. Bij onvoldoende effect kan de kuur worden verlengd tot in totaal 10 (maximaal 14) dagen."
+          "Prednisolon 1 dd 40 mg gedurende 5 dagen. Bij onvoldoende effect kan de kuur worden verlengd, tot maximaal 14 dagen."
+      },
+      {
+        question:
+          "Een COPD-patiënt belt met een longaanval. Wat is het eerste advies over de luchtwegverwijder?",
+        options: [
+          "Stoppen met de luchtwegverwijder tot de longaanval over is.",
+          "De dosis de eerste 24 uur verhogen (bijv. verdubbelen), eventueel met een dosisaerosol en voorzetkamer.",
+          "Direct overstappen op een ICS.",
+          "De luchtwegverwijder ongewijzigd laten en alleen prednisolon starten."
+        ],
+        correct: 1,
+        explanation:
+          "Bij een longaanval wordt de dosis van de luchtwegverwijder de eerste 24 uur verhoogd (bijv. dubbele dosis). Een dosisaerosol met voorzetkamer kan dan beter werken dan een poederinhalator."
+      },
+      {
+        question:
+          "Een COPD-patiënt heeft een longaanval. Welke bevinding maakt de longaanval ernstig?",
+        options: [
+          "Meer slijm dan normaal, maar geen benauwdheid in rust.",
+          "Een pols boven 100/min en een saturatie onder 92%.",
+          "Een droge mond door de inhalator.",
+          "Hoesten dat al 2 dagen duurt."
+        ],
+        correct: 1,
+        explanation:
+          "Een longaanval is ernstig bij één of meer van: benauwd in rust of geen zin kunnen afmaken, verhoogde ademarbeid, pols boven 100/min of saturatie onder 92%. Dan is prednisolon geïndiceerd."
       },
       {
         question:
@@ -785,13 +860,13 @@ const LEARNING_TOPICS = [
           "Hoe wordt de diagnose COPD bevestigd?",
         options: [
           "Met een röntgenfoto van de longen.",
-          "Met spirometrie: FEV1/FVC kleiner dan 0,7 na luchtwegverwijding.",
-          "Met een allergietest.",
+          "Met spirometrie: FEV1/FVC onder de ondergrens van normaal (Z-score kleiner dan -1,64) na luchtwegverwijding.",
+          "Met spirometrie: FEV1/FVC kleiner dan 0,7, ongeacht de leeftijd.",
           "Op basis van de klachten alleen."
         ],
-        correct: 1,
+        correct: 0,
         explanation:
-          "COPD wordt bevestigd met spirometrie: een FEV1/FVC kleiner dan 0,7 na luchtwegverwijding wijst op een blijvende obstructie."
+          "De NHG gebruikt de ondergrens van normaal: een FEV1/FVC met een Z-score kleiner dan -1,64 na gestandaardiseerde luchtwegverwijding. Het vaste afkappunt van 0,7 is vervallen."
       }
     ]
   }
