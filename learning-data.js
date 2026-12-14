@@ -35,7 +35,7 @@ const LEARNING_TOPICS = [
     title: "Migraine",
 
     source: {
-      name: "NHG-Standaard Hoofdpijn",
+      name: "NHG-Standaard Hoofdpijn (versie 5.1, april 2025)",
       url: "https://richtlijnen.nhg.org/standaarden/hoofdpijn"
     },
 
@@ -45,48 +45,60 @@ const LEARNING_TOPICS = [
       "Herkennen van migraine, het stappenplan bij een aanval, preventie en de aandachtspunten aan de balie.",
 
     intro:
-      "Migraine is een aanvalsgewijze hoofdpijn die 4 tot 72 uur duurt en vaak samengaat met misselijkheid en overgevoeligheid voor licht en geluid. De diagnose wordt gesteld op basis van het klachtenpatroon. De behandeling bestaat uit een stappenplan voor de aanval en, bij frequente aanvallen, preventieve medicatie.",
+      "Migraine is een aanvalsgewijze hoofdpijn die bij volwassenen 4 tot 72 uur duurt en samengaat met misselijkheid en/of overgevoeligheid voor licht en geluid. De diagnose wordt gesteld op basis van de anamnese, eventueel met een hoofdpijndagboek. De behandeling bestaat uit een stappenplan voor de aanval en, bij 2 of meer aanvallen per maand, eventueel preventieve medicatie. Let daarbij altijd op het risico op medicatieovergebruikshoofdpijn.",
 
     keyPoints: [
       {
         icon: "🔎",
         title: "Kenmerken",
         items: [
-          "Vaak eenzijdige, kloppende of pulserende hoofdpijn.",
-          "Matig tot ernstig; erger bij lichamelijke activiteit.",
-          "Misselijkheid en/of braken.",
-          "Overgevoelig voor licht en geluid.",
-          "Een aanval duurt 4 tot 72 uur."
+          "Meestal eenzijdige, bonzende hoofdpijn van matige tot hevige intensiteit.",
+          "Erger bij lichte inspanning; verhindert de dagelijkse activiteiten.",
+          "Gaat samen met misselijkheid en/of braken, en/of overgevoeligheid voor licht én geluid.",
+          "Een aanval duurt bij volwassenen 4 tot 72 uur, bij kinderen 2 tot 72 uur.",
+          "Komt ongeveer 2 keer vaker voor bij vrouwen dan bij mannen."
         ]
       },
       {
         icon: "✨",
         title: "Aura",
         items: [
-          "Komt bij een deel van de patiënten voor, vóór of tijdens de hoofdpijn.",
-          "Meestal visueel: flikkeringen, zigzaglijnen of uitval in het gezichtsveld.",
-          "Soms tintelingen of spraakproblemen.",
-          "Ontwikkelt zich geleidelijk, duurt 5 tot 60 minuten en verdwijnt volledig."
+          "Bij ongeveer een derde van de mensen met migraine.",
+          "Meestal visueel aan beide ogen (vaak flikkerscotomen), soms eenzijdige tintelingen of een doof gevoel in lippen, gezicht of hand.",
+          "Ontwikkelt zich geleidelijk in 5 minuten of langer en duurt meestal maximaal 60 minuten.",
+          "De hoofdpijn volgt binnen 1 uur na het begin van de aura."
         ]
       },
       {
         icon: "🚨",
         title: "Alarmsignalen",
         items: [
-          "Plotselinge, extreem hevige hoofdpijn (binnen een minuut maximaal).",
-          "Nieuwe hoofdpijn op leeftijd boven de 50 jaar.",
-          "Neurologische uitval die niet past bij een typische aura.",
-          "Hoofdpijn met koorts en nekstijfheid.",
-          "Hoofdpijn die steeds erger wordt."
+          "Plotseling ontstane, zeer hevige, onbekende hoofdpijn (binnen een minuut maximaal).",
+          "Hevige hoofdpijn met nekstijfheid, koorts of puntbloedingen (petechiën).",
+          "Nieuwe neurologische uitval, of een epileptische aanval zonder bekende epilepsie.",
+          "Voorgeschiedenis van kanker, of een verminderde afweer.",
+          "Progressief braken, of een recent hoofdtrauma met extra klachten, antistolling of leeftijd 60 jaar of ouder.",
+          "Extra alert bij een onbekende, aanhoudende of toenemende hoofdpijn bij volwassenen van 50 jaar of ouder en bij kinderen onder de 6."
+        ]
+      },
+      {
+        icon: "❤️",
+        title: "Hart- en vaatziekten",
+        items: [
+          "Migraine met aura verhoogt het risico op een herseninfarct (ongeveer 2 keer), een hersenbloeding en een hartinfarct.",
+          "Het risico is het hoogst bij vrouwen met migraine met aura.",
+          "Ontraad roken aan alle patiënten met migraine.",
+          "Vanaf 40 jaar: overweeg een cardiovasculair risicoprofiel."
         ]
       },
       {
         icon: "🌿",
         title: "Zonder medicijnen",
         items: [
-          "Hoofdpijndagboek: aanvallen, medicatie en uitlokkende factoren bijhouden.",
-          "Regelmatig leefpatroon: slaap, maaltijden en ontspanning.",
-          "Tijdens een aanval: rust in een donkere, stille ruimte."
+          "Hoofdpijndagboek om het patroon, het effect van medicatie en het aantal gebruiksdagen bij te houden.",
+          "Gezonde leefstijl: voldoende bewegen, een gezond gewicht en voldoende slaap.",
+          "Bij de eerste verschijnselen alle bezigheden staken en rust nemen.",
+          "Actief zoeken naar voedingsmiddelen als trigger wordt niet aanbevolen."
         ]
       }
     ],
@@ -95,60 +107,72 @@ const LEARNING_TOPICS = [
       {
         title: "Behandeling van een aanval",
         subtitle:
-          "Begin bij stap 1. Werkt een stap na enkele aanvallen onvoldoende, ga dan naar de volgende stap. Bij misselijkheid kan bij elke stap een anti-emeticum worden toegevoegd.",
+          "Neem de aanvalsmedicatie in bij het begin van de hoofdpijn. Beoordeel het effect na 2 tot 3 aanvallen; werkt een stap onvoldoende, ga dan naar de volgende stap. Bij misselijkheid of braken kan een anti-emeticum worden toegevoegd.",
         steps: [
           {
             label: "Stap 1",
             title: "Paracetamol",
             drugs: [
-              { name: "Paracetamol", dose: "1000 mg per keer, max. 4000 mg per dag" }
+              { name: "Paracetamol", dose: "1000 mg, max. 4000 mg per 24 uur" }
             ],
             notes: [
-              "Zo vroeg mogelijk in de aanval innemen."
+              "Innemen bij het begin van de hoofdpijn.",
+              "Een zetpil alleen bij hevige misselijkheid: de opname is wisselend en vertraagd."
             ]
           },
           {
             label: "Stap 2",
-            title: "NSAID of acetylsalicylzuur",
+            title: "NSAID",
             drugs: [
-              { name: "Ibuprofen", dose: "400 mg" },
-              { name: "Naproxen", dose: "500 mg" },
-              { name: "Diclofenac", dose: "50 mg" },
-              { name: "Acetylsalicylzuur", dose: "1000 mg" }
+              { name: "Ibuprofen", dose: "400 mg, max. 1200 mg per 24 uur" },
+              { name: "Naproxen", dose: "500 mg, max. 1000 mg per 24 uur (off-label)" },
+              { name: "Diclofenac", dose: "25-75 mg, max. 150 mg per 24 uur (off-label)" },
+              { name: "Acetylsalicylzuur", dose: "1000 mg, max. 4000 mg per 24 uur (off-label)" }
             ],
             notes: [
-              "Let op contra-indicaties: maagklachten, nierfunctie, hartfalen en gebruik van antistolling."
+              "Voorkeur voor ibuprofen of naproxen.",
+              "Zo nodig herhalen: ibuprofen na 6 uur, naproxen na 12 uur.",
+              "Bij hevige misselijkheid of braken: een zetpil (naproxen of diclofenac).",
+              "Controleer de contra-indicaties en of maagbescherming nodig is."
             ]
           },
           {
             label: "Stap 3",
             title: "Triptaan",
             drugs: [
-              { name: "Sumatriptan (oraal)", dose: "50 tot 100 mg, eerste keus" },
-              { name: "Sumatriptan (neusspray of injectie)", dose: "bij braken" }
+              { name: "Sumatriptan tablet", dose: "50 mg, max. 300 mg per 24 uur" },
+              { name: "Rizatriptan (smelt)tablet", dose: "10 mg, max. 20 mg per 24 uur" },
+              { name: "Zolmitriptan smelttablet", dose: "2,5 mg, max. 10 mg per 24 uur" }
             ],
             notes: [
-              "Innemen aan het begin van de hoofdpijnfase, niet tijdens de aura.",
-              "Werkt het ene triptaan niet, probeer dan een ander triptaan."
+              "Deze drie hebben de voorkeur op basis van de kosten; alle triptanen zijn ongeveer even effectief.",
+              "Innemen bij het begin van de hoofdpijn, niet tijdens de aura of de voorfase.",
+              "Komt de hoofdpijn terug nadat het eerst hielp: na minimaal 2 uur nog een tablet.",
+              "Werkt een triptaan na 2 tot 3 aanvallen onvoldoende, probeer dan een ander triptaan.",
+              "Neusspray of injectie (sumatriptan) alleen bij hevige misselijkheid of braken ondanks een anti-emeticum."
             ]
           },
           {
             label: "Stap 4",
-            title: "Triptaan + NSAID",
+            title: "Combinatiebehandeling",
             drugs: [],
             notes: [
-              "Bij onvoldoende effect van een triptaan alleen kan een combinatie met een NSAID worden geprobeerd."
+              "Pas als paracetamol, NSAID's en triptanen apart onvoldoende werken.",
+              "Eerst paracetamol + NSAID; bij onvoldoende effect paracetamol of NSAID + triptaan.",
+              "Komt de aanval na een triptaan binnen 24 uur terug: overweeg direct NSAID + triptaan."
             ]
           },
           {
             label: "Extra",
             title: "Anti-emeticum bij misselijkheid",
             drugs: [
-              { name: "Metoclopramide", dose: "10 mg" },
-              { name: "Domperidon", dose: "10 mg" }
+              { name: "Metoclopramide", dose: "10 mg, max. 30 mg per 24 uur, max. 5 dagen" },
+              { name: "Domperidon", dose: "10 mg, max. 30 mg per 24 uur, max. 7 dagen (off-label)" }
             ],
             notes: [
-              "Vermindert misselijkheid en verbetert de opname van de pijnstiller."
+              "Naast de pijnstiller of het triptaan.",
+              "Domperidon niet bij een verlengd QT-interval of hartritmestoornissen; metoclopramide niet bij de ziekte van Parkinson, levodopa of epilepsie.",
+              "Beoordeel het effect na 2 tot 3 aanvallen en stop bij onvoldoende effect."
             ]
           }
         ]
@@ -156,26 +180,41 @@ const LEARNING_TOPICS = [
       {
         title: "Preventieve behandeling",
         subtitle:
-          "Overweeg bij 2 of meer aanvallen per maand, of veel last ondanks een goede aanvalsbehandeling. Het doel is minder en lichtere aanvallen.",
+          "Overweeg preventie bij 2 of meer aanvallen per maand. Verwacht effect: ongeveer 20 tot 50% minder aanvallen. Sluit eerst medicatieovergebruik uit. Start laag en bouw langzaam op; aanvalsmedicatie mag erbij worden gebruikt.",
         steps: [
           {
-            label: "1e keus",
-            title: "Bètablokker",
+            label: "Stap 1",
+            title: "Bètablokker of candesartan",
             drugs: [
-              { name: "Metoprolol", dose: "langzaam opbouwen" },
-              { name: "Propranolol", dose: "langzaam opbouwen" }
+              { name: "Metoprolol (MGA)", dose: "start 1 dd 50 mg, gebruikelijk 1 dd 100-200 mg" },
+              { name: "Propranolol", dose: "start 2 dd 10 mg, gebruikelijk 1 dd 80-160 mg (MGA)" },
+              { name: "Candesartan", dose: "start 1 dd 4 mg, gebruikelijk 8-16 mg, max. 32 mg (off-label)" }
             ],
             notes: [
-              "Niet bij astma."
+              "Bètablokker en candesartan zijn waarschijnlijk even effectief: kies samen met de patiënt.",
+              "Metoprolol (selectief) heeft de voorkeur boven propranolol (niet-selectief).",
+              "Bètablokker niet bij een systolische bloeddruk onder 90 mmHg of een pols onder 50/min.",
+              "Candesartan: bepaal de eGFR na 2 weken."
             ]
           },
           {
-            label: "Alternatief",
-            title: "Andere middelen",
+            label: "Stap 2",
+            title: "Wisselen",
             drugs: [],
             notes: [
-              "Bij een contra-indicatie of onvoldoende effect noemt de standaard andere middelen, onder andere candesartan en valproïnezuur.",
-              "Valproïnezuur niet bij vrouwen die zwanger kunnen worden (teratogeen)."
+              "Bij onvoldoende effect wisselen tussen een bètablokker en candesartan."
+            ]
+          },
+          {
+            label: "Stap 3",
+            title: "Amitriptyline",
+            drugs: [
+              { name: "Amitriptyline", dose: "start 1 dd 10 mg a.n., gebruikelijk 40 mg, max. 75 mg" }
+            ],
+            notes: [
+              "Bij onvoldoende effect van, of contra-indicaties voor, een bètablokker en candesartan.",
+              "De eerste week niet autorijden (bij een dosis tot en met 75 mg).",
+              "Overweeg een ecg bij hart- en vaatziekten of boven de 65 jaar."
             ]
           },
           {
@@ -183,8 +222,10 @@ const LEARNING_TOPICS = [
             title: "Effect beoordelen",
             drugs: [],
             notes: [
-              "Beoordeel het effect na 2 tot 3 maanden met het hoofdpijndagboek.",
-              "Bij een goed effect na enige tijd proberen af te bouwen."
+              "Beoordeel het effect na minimaal 3 maanden.",
+              "Bij goed effect 6 tot 12 maanden doorgaan en daarna op proef afbouwen (bètablokker en candesartan in 14 dagen).",
+              "Onvoldoende effect: verwijzen naar de neuroloog. Valproïnezuur en topiramaat worden alleen in de tweede lijn gebruikt.",
+              "Stop de preventie bij een zwangerschapswens."
             ]
           }
         ]
@@ -196,76 +237,88 @@ const LEARNING_TOPICS = [
         type: "warning",
         title: "Medicatieovergebruik",
         text:
-          "Pijnstillers op 15 of meer dagen per maand, of triptanen op 10 of meer dagen per maand, langer dan 3 maanden, kunnen de hoofdpijn juist in stand houden. Vraag naar het gebruik en verwijs bij twijfel naar de huisarts."
+          "Paracetamol of NSAID's op 15 of meer dagen per maand, of triptanen, opioïden of combinaties op 10 of meer dagen per maand, gedurende 3 maanden, kunnen medicatieovergebruikshoofdpijn geven. Het aantal gebruiksdagen telt, niet de dosis. Bespreek het gebruik en verwijs naar de huisarts."
+      },
+      {
+        type: "advice",
+        title: "Stoppen bij medicatieovergebruik",
+        text:
+          "Alle pijnstillers en triptanen in één keer stoppen, zonder vervanging: triptanen 2 maanden, pijnstillers 3 maanden. De hoofdpijn kan eerst erger worden. Daarna gelden strengere regels, zoals de 2x2-regel: maximaal 2 aanvallen per maand behandelen, maximaal 2 dagen achter elkaar."
       },
       {
         type: "warning",
         title: "Triptanen: contra-indicaties",
         text:
-          "Niet bij hart- en vaatziekten (zoals een doorgemaakt hartinfarct, angina pectoris, CVA/TIA of perifeer vaatlijden) en niet bij onvoldoende behandelde hypertensie."
+          "Niet bij coronair vaatlijden (zoals angina pectoris of een doorgemaakt hartinfarct), een doorgemaakt herseninfarct of TIA, ernstige of ongecontroleerde hypertensie en een ernstige leverfunctiestoornis. Rizatriptan bij gebruik van propranolol: 5 mg, max. 10 mg per 24 uur."
       },
       {
         type: "warning",
-        title: "Migraine met aura en de pil",
+        title: "Migraine en de pil",
         text:
-          "Een combinatiepil (met oestrogeen) is gecontra-indiceerd bij migraine met aura vanwege een verhoogd risico op een herseninfarct."
+          "Migraine met aura is een relatieve contra-indicatie voor de combinatiepil, en bij vrouwen die roken een absolute. Adviseer alle vrouwen met migraine een andere methode te overwegen, zoals een koperspiraal of een methode met alleen progestageen."
       },
       {
         type: "advice",
         title: "Juist gebruik van een triptaan",
         text:
-          "Een tweede dosis alleen als de hoofdpijn terugkomt nadat de eerste dosis eerst had geholpen. Hielp de eerste dosis niet, dan heeft een tweede dosis bij dezelfde aanval geen zin. Houd je aan de maximale dosering per 24 uur."
+          "Een tweede dosis alleen als de hoofdpijn terugkomt nadat de eerste dosis eerst had geholpen, en na minimaal 2 uur. Hielp de eerste dosis niet, dan heeft een tweede dosis bij dezelfde aanval geen zin. Houd je aan de maximale dosering per 24 uur."
       },
       {
         type: "advice",
         title: "Geen opioïden",
         text:
-          "Opioïden (zoals codeïne en tramadol) worden bij migraine afgeraden: ze werken matig en geven risico op afhankelijkheid en medicatieovergebruikshoofdpijn."
+          "De standaard zegt: schrijf geen opioïden (zoals codeïne of tramadol) voor bij migraine. Opioïden geven al bij gebruik op 10 of meer dagen per maand risico op medicatieovergebruikshoofdpijn."
       },
       {
         type: "advice",
-        title: "Zwangerschap",
+        title: "Zwangerschap en borstvoeding",
         text:
-          "Paracetamol is de eerste keus. NSAID's worden in de tweede helft van de zwangerschap ontraden."
+          "Zwanger: paracetamol is veilig. NSAID's alleen incidenteel en zo laag mogelijk in het 1e en 2e trimester, niet in het 3e trimester. Bij onvoldoende effect incidenteel sumatriptan oraal; andere triptanen worden ontraden. Metoclopramide kan, domperidon wordt ontraden. Borstvoeding: paracetamol, ibuprofen, domperidon (voorkeur) en metoclopramide kunnen; zo nodig sumatriptan."
+      },
+      {
+        type: "advice",
+        title: "Kinderen",
+        text:
+          "Eerst paracetamol, bij onvoldoende effect ibuprofen, gedoseerd op gewicht. Geen acetylsalicylzuur of andere NSAID's, en paracetamol niet combineren met ibuprofen. Geen anti-emetica onder de 12 jaar of 35 kg. Triptanen vanaf 12 jaar: sumatriptan neusspray of rizatriptan (off-label); onder de 12 jaar verwijzen."
       },
       {
         type: "refer",
         title: "Doorverwijzen naar de huisarts",
         text:
-          "Bij alarmsignalen, een aura voor het eerst, nieuwe hoofdpijn boven de 50 jaar, steeds vaker aanvallen of bijna dagelijks gebruik van pijnstillers."
+          "Bij alarmsignalen, een plotselinge verandering van het migrainepatroon, een duidelijke toename van de aanvallen, of (bijna) dagelijks gebruik van pijnstillers of triptanen."
       }
     ],
 
     questions: [
       {
         question:
-          "Een vrouw van 28 jaar heeft migraine met aura en vraagt aan de balie of ze kan starten met een combinatiepil. Wat is juist?",
+          "Een vrouw van 28 jaar die rookt heeft migraine met aura en vraagt aan de balie of ze kan starten met een combinatiepil. Wat is juist?",
         options: [
-          "Een combinatiepil is gecontra-indiceerd vanwege een verhoogd risico op een herseninfarct.",
+          "Migraine met aura is een relatieve contra-indicatie voor de combinatiepil; omdat ze rookt is het een absolute contra-indicatie.",
           "Dat kan zonder bezwaar, de pil heeft geen invloed op migraine.",
           "Dat kan, zolang ze geen triptanen gebruikt.",
           "Alleen bij migraine zónder aura is de combinatiepil een probleem."
         ],
         correct: 0,
         explanation:
-          "Bij migraine met aura is een combinatiepil (oestrogeen) gecontra-indiceerd door het verhoogde risico op een herseninfarct. Bij migraine zonder aura is dat niet zo."
+          "Migraine met aura verhoogt het risico op hart- en vaatziekten. Daarom is het een relatieve contra-indicatie voor de combinatiepil, en bij roken een absolute. De standaard adviseert alle vrouwen met migraine een andere methode te overwegen, zoals een koperspiraal of alleen progestageen."
       },
       {
         question:
           "Een patiënt met migraine met aura vraagt wanneer hij zijn sumatriptan het beste kan innemen. Wat adviseer je?",
         options: [
           "Zodra de aura begint.",
-          "Aan het begin van de hoofdpijnfase.",
+          "Aan het begin van de hoofdpijn.",
           "Pas als de hoofdpijn op zijn hevigst is.",
           "Preventief elke ochtend."
         ],
         correct: 1,
         explanation:
-          "Een triptaan wordt ingenomen aan het begin van de hoofdpijnfase. Tijdens de aura is het niet effectief."
+          "Een triptaan wordt ingenomen bij het begin van de hoofdpijn, als de patiënt die herkent als migraine. Innemen tijdens de aura of de voorfase is niet zinvol."
       },
       {
         question:
-          "Vanaf hoeveel dagen per maand gebruik van triptanen (langer dan 3 maanden) spreek je van een risico op medicatieovergebruikshoofdpijn?",
+          "Vanaf hoeveel dagen per maand gebruik van triptanen (gedurende 3 maanden) spreek je van een risico op medicatieovergebruikshoofdpijn?",
         options: [
           "5 of meer dagen per maand",
           "10 of meer dagen per maand",
@@ -274,7 +327,7 @@ const LEARNING_TOPICS = [
         ],
         correct: 1,
         explanation:
-          "Bij triptanen ligt de grens op 10 of meer dagen per maand. Bij gewone pijnstillers zoals paracetamol en NSAID's is dat 15 of meer dagen per maand."
+          "Bij triptanen, opioïden en combinaties ligt de grens op 10 of meer dagen per maand. Bij paracetamol en NSAID's is dat 15 of meer dagen per maand."
       },
       {
         question:
@@ -287,7 +340,7 @@ const LEARNING_TOPICS = [
         ],
         correct: 2,
         explanation:
-          "Gewone pijnstillers op 15 of meer dagen per maand, langer dan 3 maanden, kunnen medicatieovergebruikshoofdpijn veroorzaken. Overstappen op een andere pijnstiller lost dat niet op."
+          "Paracetamol of NSAID's op 15 of meer dagen per maand, gedurende 3 maanden, kunnen medicatieovergebruikshoofdpijn veroorzaken. Overstappen op een andere pijnstiller lost dat niet op: de behandeling is juist alles stoppen."
       },
       {
         question:
@@ -300,7 +353,7 @@ const LEARNING_TOPICS = [
         ],
         correct: 2,
         explanation:
-          "Triptanen veroorzaken vaatvernauwing en zijn gecontra-indiceerd bij hart- en vaatziekten, zoals een doorgemaakt hartinfarct, angina pectoris of een CVA/TIA."
+          "Triptanen zijn gecontra-indiceerd bij coronair vaatlijden (zoals een doorgemaakt hartinfarct), een doorgemaakt herseninfarct of TIA, ernstige of ongecontroleerde hypertensie en een ernstige leverfunctiestoornis."
       },
       {
         question:
@@ -313,7 +366,7 @@ const LEARNING_TOPICS = [
         ],
         correct: 0,
         explanation:
-          "Bètablokkers zoals propranolol kunnen bronchospasme uitlokken en zijn daarom niet geschikt bij astma."
+          "Propranolol is een niet-selectieve bètablokker en is bij astma gecontra-indiceerd. Candesartan is in stap 1 een gelijkwaardig alternatief."
       },
       {
         question:
@@ -326,7 +379,7 @@ const LEARNING_TOPICS = [
         ],
         correct: 1,
         explanation:
-          "Stap 1 is paracetamol 1000 mg, eventueel met een anti-emeticum. Pas bij onvoldoende effect volgt een NSAID en daarna een triptaan."
+          "Stap 1 is paracetamol 1000 mg bij het begin van de hoofdpijn. Bij onvoldoende effect na 2 tot 3 aanvallen volgt een NSAID en daarna een triptaan."
       },
       {
         question:
@@ -339,20 +392,20 @@ const LEARNING_TOPICS = [
         ],
         correct: 2,
         explanation:
-          "Een tweede dosis is alleen zinvol als de hoofdpijn terugkomt nadat de eerste dosis eerst had geholpen. Hielp de eerste dosis niet, dan helpt een tweede bij dezelfde aanval ook niet."
+          "Een tweede dosis (na minimaal 2 uur) is alleen zinvol als de hoofdpijn terugkomt nadat de eerste dosis eerst had geholpen. Hielp de eerste dosis niet, dan helpt een tweede bij dezelfde aanval ook niet."
       },
       {
         question:
           "Waarom kan metoclopramide of domperidon worden toegevoegd bij een migraineaanval?",
         options: [
-          "Het vermindert misselijkheid en verbetert de opname van de pijnstiller.",
+          "Het vermindert misselijkheid en verbetert mogelijk de opname van de pijnstiller.",
           "Het voorkomt dat er een aura optreedt.",
           "Het verlengt de werkingsduur van een triptaan tot 72 uur.",
           "Het beschermt de maag tegen NSAID's."
         ],
         correct: 0,
         explanation:
-          "Een anti-emeticum werkt tegen misselijkheid en bevordert de maaglediging, waardoor de pijnstiller beter wordt opgenomen."
+          "Tijdens een aanval is de maagontlediging vertraagd. Een anti-emeticum werkt tegen misselijkheid en braken en kan de opname van de pijnstiller verbeteren."
       },
       {
         question:
@@ -360,51 +413,116 @@ const LEARNING_TOPICS = [
         options: [
           "Bij elke patiënt met migraine, direct na de diagnose.",
           "Alleen als triptanen gecontra-indiceerd zijn.",
-          "Bij 2 of meer aanvallen per maand of veel last ondanks een goede aanvalsbehandeling.",
+          "Bij 2 of meer aanvallen per maand.",
           "Alleen bij migraine met aura."
         ],
         correct: 2,
         explanation:
-          "Preventie wordt overwogen bij frequente aanvallen (2 of meer per maand) of als de aanvallen veel last geven ondanks een goede aanvalsbehandeling."
+          "Preventie wordt overwogen bij 2 of meer aanvallen per maand. Laat frequente gebruikers van pijnstillers of triptanen eerst stoppen om medicatieovergebruik uit te sluiten; daarna is preventie soms niet meer nodig."
       },
       {
         question:
           "Een vrouw van 25 jaar met een kinderwens vraagt naar valproïnezuur als preventie voor migraine. Wat is juist?",
         options: [
           "Valproïnezuur is eerste keus bij jonge vrouwen.",
-          "Valproïnezuur is teratogeen en niet geschikt voor vrouwen die zwanger kunnen worden.",
+          "Valproïnezuur is teratogeen en gecontra-indiceerd als migrainepreventie bij vrouwen in de vruchtbare leeftijd.",
           "Valproïnezuur mag, mits het samen met een bètablokker wordt gebruikt.",
           "Valproïnezuur heeft alleen interacties met de pil."
         ],
         correct: 1,
         explanation:
-          "Valproïnezuur geeft een groot risico op aangeboren afwijkingen en is daarom niet geschikt voor vrouwen die zwanger kunnen worden."
+          "Valproïnezuur is teratogeen en wordt alleen in de tweede lijn gebruikt. Bij een zwangerschapswens wordt preventieve behandeling bovendien gestaakt."
       },
       {
         question:
           "Welke klacht is een alarmsignaal waarbij je direct doorverwijst naar de huisarts?",
         options: [
-          "Pulserende hoofdpijn aan één kant met misselijkheid.",
+          "Bonzende hoofdpijn aan één kant met misselijkheid.",
           "Visuele flikkeringen die na 20 minuten verdwijnen, bij een bekende migrainepatiënt.",
-          "Plotselinge, extreem hevige hoofdpijn die binnen een minuut maximaal was.",
+          "Plotselinge, zeer hevige hoofdpijn die binnen een minuut maximaal was.",
           "Overgevoeligheid voor licht tijdens een aanval."
         ],
         correct: 2,
         explanation:
-          "Plotselinge, extreem hevige hoofdpijn (donderslaghoofdpijn) kan wijzen op een hersenbloeding en vraagt om directe beoordeling. De andere klachten passen bij migraine."
+          "Plotselinge, zeer hevige, onbekende hoofdpijn kan wijzen op een subarachnoïdale bloeding en vraagt om directe beoordeling. De andere klachten passen bij migraine."
       },
       {
         question:
           "Een patiënt vraagt om een middel met codeïne tegen zijn migraine. Wat is het juiste advies?",
         options: [
           "Codeïne is een goede keuze bij migraine, het werkt sterker dan een triptaan.",
-          "Opioïden zoals codeïne worden bij migraine afgeraden.",
+          "Opioïden zoals codeïne worden bij migraine niet voorgeschreven.",
           "Codeïne mag alleen in combinatie met een anti-emeticum.",
           "Codeïne is de eerste stap van het stappenplan."
         ],
         correct: 1,
         explanation:
-          "Opioïden worden bij migraine afgeraden: ze werken matig en geven risico op afhankelijkheid en medicatieovergebruikshoofdpijn."
+          "De standaard adviseert geen opioïden voor te schrijven. Ze geven bovendien al bij 10 of meer gebruiksdagen per maand risico op medicatieovergebruikshoofdpijn."
+      },
+      {
+        question:
+          "Een patiënt heeft 3 migraineaanvallen per maand en wil preventie. Er zijn geen contra-indicaties. Wat is volgens de standaard de eerste stap?",
+        options: [
+          "Valproïnezuur.",
+          "Amitriptyline.",
+          "Een bètablokker of candesartan, gekozen samen met de patiënt.",
+          "Dagelijks een triptaan."
+        ],
+        correct: 2,
+        explanation:
+          "Stap 1 is een bètablokker (voorkeur metoprolol) of candesartan; ze zijn waarschijnlijk even effectief. Amitriptyline is stap 3, valproïnezuur wordt alleen in de tweede lijn gebruikt."
+      },
+      {
+        question:
+          "Een patiënt gebruikt propranolol en krijgt rizatriptan voorgeschreven. Waar let je op?",
+        options: [
+          "Er is geen interactie.",
+          "Rizatriptan in een lagere dosis: 5 mg, max. 10 mg per 24 uur.",
+          "De dosis rizatriptan moet worden verdubbeld.",
+          "Propranolol moet tijdens een aanval worden overgeslagen."
+        ],
+        correct: 1,
+        explanation:
+          "Propranolol verhoogt de plasmaconcentratie van rizatriptan. Bij gelijktijdig gebruik is de dosis rizatriptan 5 mg, met een maximum van 10 mg per 24 uur."
+      },
+      {
+        question:
+          "Een vrouw die 32 weken zwanger is vraagt of ze ibuprofen mag tegen haar migraine. Wat is juist?",
+        options: [
+          "Ja, ibuprofen is de hele zwangerschap veilig.",
+          "Nee, in het derde trimester geen NSAID's; paracetamol kan wel.",
+          "Ja, mits ze er domperidon bij neemt.",
+          "Nee, tijdens de zwangerschap mag ze helemaal geen pijnstillers."
+        ],
+        correct: 1,
+        explanation:
+          "Paracetamol is veilig in de zwangerschap. NSAID's alleen incidenteel in het 1e en 2e trimester en niet in het 3e trimester. Domperidon wordt in de zwangerschap ontraden."
+      },
+      {
+        question:
+          "Een patiënt met medicatieovergebruikshoofdpijn door triptanen wil stoppen. Wat adviseert de standaard?",
+        options: [
+          "Langzaam afbouwen over 6 maanden.",
+          "Overstappen op een ander triptaan.",
+          "Alle pijnstillers en triptanen in één keer stoppen, zonder ze te vervangen.",
+          "Prednison gebruiken om het stoppen makkelijker te maken."
+        ],
+        correct: 2,
+        explanation:
+          "Stop in één keer met alle hoofdpijnmedicatie: triptanen 2 maanden, pijnstillers 3 maanden. Prednison en opname worden niet aanbevolen. Na het stoppen van triptanen treedt meestal na 7 tot 10 dagen verbetering op."
+      },
+      {
+        question:
+          "Een meisje van 9 jaar heeft migraine met veel misselijkheid. Haar moeder vraagt om domperidon. Wat is juist?",
+        options: [
+          "Domperidon is bij kinderen de eerste keus.",
+          "Onder de 12 jaar of 35 kg worden geen anti-emetica gegeven, onder andere vanwege extrapiramidale bijwerkingen.",
+          "Metoclopramide is bij kinderen een veilig alternatief.",
+          "Domperidon mag, mits samen met een triptaan."
+        ],
+        correct: 1,
+        explanation:
+          "Bij kinderen onder de 12 jaar of 35 kg worden domperidon, metoclopramide en ondansetron niet voorgeschreven: er is kans op extrapiramidale bijwerkingen en er is geen bewijs voor effect bij migraine."
       }
     ]
   },
